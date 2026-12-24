@@ -1,0 +1,1609 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Content Writer HPB 2.4.10\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: HPB Media\n"
+
+msgid "You do not have permission to perform this action."
+msgstr "Bạn không có quyền thực hiện thao tác này."
+
+msgid "Invalid post. Please try again."
+msgstr "Bài viết không hợp lệ. Vui lòng thử lại."
+
+msgid "Campaign not found. Please try again."
+msgstr "Không tìm thấy chiến dịch. Vui lòng thử lại."
+
+msgid "This post is not finished yet — wait for content and thumbnail generation to complete."
+msgstr "Bài viết chưa hoàn tất — hãy đợi tạo xong nội dung và ảnh đại diện."
+
+msgid "Post approved and published."
+msgstr "Đã duyệt và đăng bài."
+
+msgid "Regeneration queued — the content will be rewritten in the background."
+msgstr "Đã đưa vào hàng đợi — nội dung sẽ được viết lại ở chế độ nền."
+
+msgid "General settings saved successfully."
+msgstr "Đã lưu cài đặt chung."
+
+msgid "API settings saved successfully."
+msgstr "Đã lưu cài đặt API."
+
+msgid "Image generation settings saved successfully."
+msgstr "Đã lưu cài đặt tạo ảnh."
+
+msgid "Title is required. Please enter the campaign title."
+msgstr "Thiếu tiêu đề. Vui lòng nhập tên chiến dịch."
+
+msgid "Campaign type is required. Please select the campaign type."
+msgstr "Thiếu loại chiến dịch. Vui lòng chọn loại chiến dịch."
+
+msgid "Keywords are required. Please enter the keywords."
+msgstr "Thiếu từ khoá. Vui lòng nhập từ khoá."
+
+msgid "RSS feed link is required. Please enter the RSS feed link."
+msgstr "Thiếu link RSS. Vui lòng nhập link RSS."
+
+msgid "%d titles imported and queued for content generation."
+msgstr "Đã nhập %d tiêu đề và đưa vào hàng đợi tạo nội dung."
+
+msgid "Campaign added successfully."
+msgstr "Đã thêm chiến dịch."
+
+msgid "Invalid campaign. Please try again."
+msgstr "Chiến dịch không hợp lệ. Vui lòng thử lại."
+
+msgid "Campaign updated successfully."
+msgstr "Đã cập nhật chiến dịch."
+
+msgid "English"
+msgstr "Tiếng Anh"
+
+msgid "Title is required. Please, start with \"Write an article on...\""
+msgstr "Thiếu tiêu đề. Hãy bắt đầu bằng \"Viết một bài về...\""
+
+msgid "Prompt type is required. Please, select the prompt type."
+msgstr "Thiếu loại prompt. Vui lòng chọn loại prompt."
+
+msgid "Language is required. Please, select the language."
+msgstr "Thiếu ngôn ngữ. Vui lòng chọn ngôn ngữ."
+
+msgid "Post type is required. Please, select the post type."
+msgstr "Thiếu loại bài viết. Vui lòng chọn loại bài viết."
+
+msgid "Invalid API model. Please configure the API settings."
+msgstr "Model API không hợp lệ. Vui lòng cấu hình cài đặt API."
+
+msgid "Please configure the API settings. A valid %s API key is required to generate the content."
+msgstr "Vui lòng cấu hình API. Cần API key %s hợp lệ để tạo nội dung."
+
+msgid "Content generated successfully."
+msgstr "Đã tạo nội dung thành công."
+
+msgid "Invalid image. Please select an image."
+msgstr "Ảnh không hợp lệ. Vui lòng chọn ảnh."
+
+msgid "Invalid image URL. Please try again."
+msgstr "URL ảnh không hợp lệ. Vui lòng thử lại."
+
+msgid "Failed to download the featured image. Error: %s"
+msgstr "Không tải được ảnh đại diện. Lỗi: %s"
+
+msgid "Content generated and featured image set successfully."
+msgstr "Đã tạo nội dung và đặt ảnh đại diện."
+
+msgid "Post deleted successfully."
+msgstr "Đã xoá bài viết."
+
+msgid "Failed to delete the post. Please try again."
+msgstr "Không xoá được bài viết. Vui lòng thử lại."
+
+msgid "Campaign queued to run now. Each run advances the campaign one step (titles, content, featured image, publish), so check the Logs page in a few minutes for progress."
+msgstr "Chiến dịch đã được đưa vào hàng đợi chạy ngay. Mỗi lượt chạy tiến thêm một bước (tiêu đề, nội dung, ảnh đại diện, đăng bài) — xem trang Nhật ký sau vài phút để theo dõi."
+
+msgid "%s connection successful."
+msgstr "Kết nối %s thành công."
+
+msgid "Unknown provider."
+msgstr "Nhà cung cấp không xác định."
+
+msgid "No API key saved yet. Save your key first, then test the connection."
+msgstr "Chưa lưu API key. Hãy lưu key trước rồi kiểm tra kết nối."
+
+msgid "%1$s connection successful. %2$d models available."
+msgstr "Kết nối %1$s thành công. Có %2$d model khả dụng."
+
+msgid "Dashboard"
+msgstr "Tổng quan"
+
+msgid "Campaigns"
+msgstr "Chiến dịch"
+
+msgid "Generate Content"
+msgstr "Tạo nội dung"
+
+msgid "Logs"
+msgstr "Nhật ký"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Campaigns per page"
+msgstr "Số chiến dịch mỗi trang"
+
+msgid "Logs per page"
+msgstr "Số nhật ký mỗi trang"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "API Settings"
+msgstr "Cài đặt API"
+
+msgid "Image Generation"
+msgstr "Tạo ảnh"
+
+msgid "%s item(s) deleted successfully."
+msgstr "Đã xoá %s mục."
+
+msgid "Default"
+msgstr "Mặc định"
+
+msgid "Short"
+msgstr "Ngắn"
+
+msgid "Medium"
+msgstr "Vừa"
+
+msgid "Long"
+msgstr "Dài"
+
+msgid "Write new content"
+msgstr "Viết nội dung mới"
+
+msgid "Rewrite selected text"
+msgstr "Viết lại đoạn đã chọn"
+
+msgid "Paragraph"
+msgstr "Đoạn văn"
+
+msgid "Full article"
+msgstr "Bài viết đầy đủ"
+
+msgid "Topic / keywords"
+msgstr "Chủ đề / từ khoá"
+
+msgid "Additional instructions (optional)"
+msgstr "Yêu cầu thêm (không bắt buộc)"
+
+msgid "Tone"
+msgstr "Giọng văn"
+
+msgid "Length"
+msgstr "Độ dài"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Generate"
+msgstr "Tạo"
+
+msgid "Generating…"
+msgstr "Đang tạo…"
+
+msgid "Insert"
+msgstr "Chèn"
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Please enter a topic or keywords."
+msgstr "Vui lòng nhập chủ đề hoặc từ khoá."
+
+msgid "Something went wrong. Please try again."
+msgstr "Có lỗi xảy ra. Vui lòng thử lại."
+
+msgid "No AI provider is configured yet. Add your API key on the settings page."
+msgstr "Chưa cấu hình nhà cung cấp AI. Hãy thêm API key ở trang cài đặt."
+
+msgid "Open Settings"
+msgstr "Mở cài đặt"
+
+msgid "Select some text in the editor first to rewrite it."
+msgstr "Hãy bôi đen đoạn văn bản trong trình soạn thảo trước khi viết lại."
+
+msgid "AI Writer"
+msgstr "AI Writer"
+
+msgid "No campaigns found."
+msgstr "Chưa có chiến dịch nào."
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Description"
+msgstr "Mô tả"
+
+msgid "Progress"
+msgstr "Tiến độ"
+
+msgid "Activity"
+msgstr "Hoạt động"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Date"
+msgstr "Ngày"
+
+msgid "ID: %d"
+msgstr "ID: %d"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Delete"
+msgstr "Xoá"
+
+msgid "%1$d / %2$d published"
+msgstr "%1$d / %2$d đã đăng"
+
+msgid "%d in progress"
+msgstr "%d đang xử lý"
+
+msgid "Last run: %s ago"
+msgstr "Chạy lần cuối: %s trước"
+
+msgid "Next run: in %s"
+msgstr "Chạy tiếp: sau %s"
+
+msgid "View logs"
+msgstr "Xem nhật ký"
+
+msgid "Active"
+msgstr "Đang chạy"
+
+msgid "No logs found."
+msgstr "Chưa có nhật ký."
+
+msgid "Type"
+msgstr "Loại"
+
+msgid "Log"
+msgstr "Nhật ký"
+
+msgid "Related Event"
+msgstr "Sự kiện liên quan"
+
+msgid "Learn More"
+msgstr "Tìm hiểu thêm"
+
+msgid "Remind Me Later"
+msgstr "Nhắc lại sau"
+
+msgid "Dismiss (Never Show Again)"
+msgstr "Bỏ qua (không hiện lại)"
+
+msgid "Permission denied."
+msgstr "Không có quyền."
+
+msgid "Invalid notice ID."
+msgstr "ID thông báo không hợp lệ."
+
+msgid "Notice dismissed successfully."
+msgstr "Đã ẩn thông báo."
+
+msgid "You will be reminded later."
+msgstr "Sẽ nhắc lại sau."
+
+msgid "Activate"
+msgstr "Kích hoạt"
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Image Generator icon"
+msgstr "Biểu tượng Image Generator"
+
+msgid "Image Generator"
+msgstr "Image Generator"
+
+msgid "AI featured image, thumbnail and automatic image creator."
+msgstr "Tạo ảnh đại diện, thumbnail tự động bằng AI."
+
+msgid "It looks like you haven't installed the <strong>Image Generator</strong> plugin yet. Please install it to use the Image Generator feature. The Image Generator plugin is developed by the same team and works seamlessly with the <strong>Content Writer HPB</strong> plugin to provide you with AI-generated featured images for your content."
+msgstr "Bạn chưa cài plugin <strong>Image Generator</strong>. Hãy cài để dùng tính năng tạo ảnh. Plugin này hoạt động cùng <strong>Content Writer HPB</strong> để tạo ảnh đại diện bằng AI."
+
+msgid "Add Campaign"
+msgstr "Thêm chiến dịch"
+
+msgid "Go Back"
+msgstr "Quay lại"
+
+msgid "You can create a new campaign here. This form will create a new campaign."
+msgstr "Tạo chiến dịch mới tại đây."
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "Enter the campaign title."
+msgstr "Nhập tên chiến dịch."
+
+msgid "Campaign Details"
+msgstr "Chi tiết chiến dịch"
+
+msgid "Campaign Type"
+msgstr "Loại chiến dịch"
+
+msgid "Articles"
+msgstr "Bài viết"
+
+msgid "RSS Feed"
+msgstr "Nguồn RSS"
+
+msgid "Autopilot — Analyze My Site"
+msgstr "Tự động — Phân tích website của tôi"
+
+msgid "Select the campaign type to generate the campaign content."
+msgstr "Chọn loại chiến dịch để tạo nội dung."
+
+msgid "AI Provider"
+msgstr "Nhà cung cấp AI"
+
+msgid "Autopilot needs no keywords — it analyzes your existing published content and writes new articles that match your site. Choose which AI provider writes them."
+msgstr "Chế độ tự động không cần từ khoá — AI phân tích các bài đã đăng và viết bài mới phù hợp với website. Chọn nhà cung cấp AI để viết."
+
+msgid "Campaign Host"
+msgstr "Nguồn tìm kiếm"
+
+msgid "Bing.com"
+msgstr "Bing.com"
+
+msgid "Bing.com/news"
+msgstr "Bing.com/news"
+
+msgid "Choose the campaign host. This will be used to scrape the content from the host. Configure the default host in the settings page. Currently, we allow only Bing as a host."
+msgstr "Chọn nguồn tìm kiếm để lấy dữ liệu. Nguồn mặc định cấu hình ở trang cài đặt. Hiện chỉ hỗ trợ Bing."
+
+msgid "Campaign Source"
+msgstr "Nguồn nội dung"
+
+msgid "Keywords"
+msgstr "Từ khoá"
+
+msgid "Select the campaign source. This will be used to generate the campaign content."
+msgstr "Chọn nguồn nội dung cho chiến dịch."
+
+msgid "keyword, keyword 2, keyword 3, ..."
+msgstr "từ khoá 1, từ khoá 2, từ khoá 3, ..."
+
+msgid "Enter the keywords to generate the campaign content. Separate each keyword with a comma."
+msgstr "Nhập từ khoá để tạo nội dung. Cách nhau bằng dấu phẩy."
+
+msgid "RSS Feed Link"
+msgstr "Link RSS"
+
+msgid "https://www.example.com/feed"
+msgstr "https://www.example.com/feed"
+
+msgid "Enter the RSS feed link. This will be used to generate the content from the RSS feed."
+msgstr "Nhập link RSS để tạo nội dung từ nguồn này."
+
+msgid "Content Language"
+msgstr "Ngôn ngữ bài viết"
+
+msgid "Select the language the AI should write the articles in."
+msgstr "Chọn ngôn ngữ AI dùng để viết bài."
+
+msgid "Writing Tone"
+msgstr "Giọng văn"
+
+msgid "Select the writing style the AI should use for the articles."
+msgstr "Chọn phong cách viết cho bài."
+
+msgid "Import Titles"
+msgstr "Nhập tiêu đề"
+
+msgid "First article title\nSecond article title\n..."
+msgstr "Tiêu đề bài 1\nTiêu đề bài 2\n..."
+
+msgid "Optional: paste your own article titles, one per line. They are queued for AI content generation on the next campaign run (duplicates are skipped) and count toward the campaign target."
+msgstr "Không bắt buộc: dán danh sách tiêu đề, mỗi dòng một tiêu đề. Chúng sẽ được đưa vào hàng đợi ở lần chạy tiếp theo (bỏ qua trùng lặp) và tính vào mục tiêu chiến dịch."
+
+msgid "Content Filtering"
+msgstr "Lọc nội dung"
+
+msgid "Block Keywords"
+msgstr "Từ khoá chặn"
+
+msgid "Enter the keywords to block. Separate each keyword with a comma. This will be used to filter the content while generating the content. Remember, this is case sensitive."
+msgstr "Nhập từ khoá cần chặn, cách nhau bằng dấu phẩy. Dùng để lọc nội dung khi tạo bài. Phân biệt hoa/thường."
+
+msgid "Search Replace"
+msgstr "Tìm & thay thế"
+
+msgid "Search"
+msgstr "Tìm"
+
+msgid "Replace"
+msgstr "Thay bằng"
+
+msgid "Add Row"
+msgstr "Thêm dòng"
+
+msgid "Enter the search and replace keywords to filter the content. Click on the Add Row button to add more rows. Remember to use the search and replace keywords in the correct format. For example, if you want to replace \"hello\" with \"hi\", enter \"hello\" in the search field and \"hi\" in the replace field. It is case sensitive."
+msgstr "Nhập cặp từ cần tìm và thay thế. Bấm Thêm dòng để thêm. Ví dụ muốn đổi \"hello\" thành \"hi\": nhập \"hello\" ở ô Tìm và \"hi\" ở ô Thay bằng. Phân biệt hoa/thường."
+
+msgid "HTML Cleaner – Remove by Selector"
+msgstr "Dọn HTML – xoá theo selector"
+
+msgid ".class-name, #id, div.class-name, ..."
+msgstr ".class-name, #id, div.class-name, ..."
+
+msgid "Enter the HTML selectors to remove content from the generated HTML dom elements. Separate each selector with a comma."
+msgstr "Nhập các selector HTML cần xoá khỏi nội dung tạo ra, cách nhau bằng dấu phẩy."
+
+msgid "Insert Content"
+msgstr "Chèn nội dung"
+
+msgid "Position"
+msgstr "Vị trí"
+
+msgid "None (Do not insert)"
+msgstr "Không chèn"
+
+msgid "Before Content"
+msgstr "Trước nội dung"
+
+msgid "After Content"
+msgstr "Sau nội dung"
+
+msgid "Select the position to insert your custom content."
+msgstr "Chọn vị trí chèn nội dung tuỳ chỉnh."
+
+msgid "Content"
+msgstr "Nội dung"
+
+msgid "Enter your custom content here..."
+msgstr "Nhập nội dung tuỳ chỉnh..."
+
+msgid "Enter your custom content to insert into the generated content depending on the selected position. You can use HTML tags to format your content."
+msgstr "Nội dung này sẽ được chèn vào bài theo vị trí đã chọn. Có thể dùng thẻ HTML."
+
+msgid "Campaign Actions"
+msgstr "Thiết lập chạy"
+
+msgid "Campaign Target"
+msgstr "Mục tiêu"
+
+msgid "Target number of posts to generate."
+msgstr "Số bài cần tạo."
+
+msgid "Campaign Status"
+msgstr "Trạng thái chiến dịch"
+
+msgid "Draft"
+msgstr "Nháp"
+
+msgid "Pending"
+msgstr "Chờ xử lý"
+
+msgid "Select the status of the campaign."
+msgstr "Chọn trạng thái chiến dịch."
+
+msgid "Campaign Frequency"
+msgstr "Tần suất chạy"
+
+msgid "Select the frequency to run the campaign automatically."
+msgstr "Chọn tần suất tự động chạy chiến dịch."
+
+msgid "Publish Content as"
+msgstr "Đăng bài dưới dạng"
+
+msgid "Post Type"
+msgstr "Loại bài viết"
+
+msgid "Select the post type to publish the content."
+msgstr "Chọn loại bài viết để đăng."
+
+msgid "Completed Post Status"
+msgstr "Trạng thái bài khi xong"
+
+msgid "Publish"
+msgstr "Đăng ngay"
+
+msgid "Select the status of the generated posts. This will be used while publishing the generated posts."
+msgstr "Chọn trạng thái cho bài đã tạo khi đăng."
+
+msgid "Post Author"
+msgstr "Tác giả"
+
+msgid "Campaign creator (default)"
+msgstr "Người tạo chiến dịch (mặc định)"
+
+msgid "Published posts will be attributed to this author."
+msgstr "Bài đăng sẽ ghi tên tác giả này."
+
+msgid "Categories"
+msgstr "Chuyên mục"
+
+msgid "Published posts will be assigned to the selected categories. Hold Ctrl/Cmd to select multiple. Applies to post types that support categories."
+msgstr "Bài đăng sẽ được gán vào các chuyên mục đã chọn. Giữ Ctrl/Cmd để chọn nhiều. Chỉ áp dụng cho loại bài có chuyên mục."
+
+msgid "Tags"
+msgstr "Thẻ"
+
+msgid "tag 1, tag 2, ..."
+msgstr "thẻ 1, thẻ 2, ..."
+
+msgid "Comma-separated tags to add to every published post. Applies to post types that support tags."
+msgstr "Các thẻ (cách nhau bằng dấu phẩy) gắn vào mọi bài đăng. Chỉ áp dụng cho loại bài có thẻ."
+
+msgid "Campaign Settings"
+msgstr "Tuỳ chọn chiến dịch"
+
+msgid "Generate Thumbnail"
+msgstr "Tạo ảnh đại diện"
+
+msgid "Enable to generate a thumbnail for the each campaigns generated content."
+msgstr "Bật để tự tạo ảnh đại diện cho mỗi bài của chiến dịch."
+
+msgid "Write SEO Meta"
+msgstr "Ghi thẻ SEO"
+
+msgid "AI-generated SEO title, description, and focus keyword are written to %s on publish."
+msgstr "Tiêu đề SEO, mô tả và từ khoá chính do AI tạo sẽ được ghi vào %s khi đăng."
+
+msgid "No SEO plugin detected — SEO data is stored with the post and a basic meta description is output on the frontend."
+msgstr "Không phát hiện plugin SEO — dữ liệu SEO được lưu cùng bài và xuất thẻ meta description cơ bản ngoài trang."
+
+msgid "Automatic content generator & auto poster."
+msgstr "Tự động viết bài & đăng bài bằng AI."
+
+msgid "Gemini API"
+msgstr "Gemini API"
+
+msgid "Configure the Gemini API settings to generation AI content using Google's Gemini."
+msgstr "Cấu hình Gemini API để tạo nội dung bằng Google Gemini."
+
+msgid "Gemini API Key:"
+msgstr "Gemini API Key:"
+
+msgid "Test Connection"
+msgstr "Kiểm tra kết nối"
+
+msgid "Enter your Gemini API key. For security, only the last characters of the saved key are shown — paste a new key to replace it."
+msgstr "Nhập Gemini API key. Vì bảo mật, chỉ hiện vài ký tự cuối của key đã lưu — dán key mới để thay."
+
+msgid "Gemini AI Model:"
+msgstr "Model Gemini:"
+
+msgid "Select the Gemini AI model. Make sure the API key saved above is valid to load the models."
+msgstr "Chọn model Gemini. API key phía trên phải hợp lệ thì mới tải được danh sách model."
+
+msgid "ChatGPT API"
+msgstr "ChatGPT API"
+
+msgid "Configure the ChatGPT API settings to generation AI content using OpenAI's ChatGPT."
+msgstr "Cấu hình ChatGPT API để tạo nội dung bằng OpenAI ChatGPT."
+
+msgid "ChatGPT API Secret Key:"
+msgstr "ChatGPT API Secret Key:"
+
+msgid "Enter your ChatGPT API secret key. For security, only the last characters of the saved key are shown — paste a new key to replace it."
+msgstr "Nhập ChatGPT API secret key. Vì bảo mật, chỉ hiện vài ký tự cuối của key đã lưu — dán key mới để thay."
+
+msgid "ChatGPT AI Model:"
+msgstr "Model ChatGPT:"
+
+msgid "Select the ChatGPT AI model to generate content. Make sure the API key saved above is valid to load the models."
+msgstr "Chọn model ChatGPT. API key phía trên phải hợp lệ thì mới tải được danh sách model."
+
+msgid "Image Settings"
+msgstr "Cài đặt ảnh"
+
+msgid "The following options are the image settings for the Content Writer HPB plugin."
+msgstr "Các tuỳ chọn ảnh cho plugin Content Writer HPB."
+
+msgid "Image Source:"
+msgstr "Nguồn ảnh:"
+
+msgid "Select the stock photo service used for featured images. Add the matching API key below."
+msgstr "Chọn kho ảnh dùng làm ảnh đại diện. Nhập API key tương ứng bên dưới."
+
+msgid "Pexels API Key:"
+msgstr "Pexels API Key:"
+
+msgid "Enter your Pexels API key. This key is required to generate thumbnails images for the AI generated content."
+msgstr "Nhập Pexels API key. Cần key này để tạo ảnh đại diện cho bài AI."
+
+msgid "Unsplash Access Key:"
+msgstr "Unsplash Access Key:"
+
+msgid "Enter your Unsplash access key to use Unsplash as the image source."
+msgstr "Nhập Unsplash access key để dùng Unsplash làm nguồn ảnh."
+
+msgid "Pixabay API Key:"
+msgstr "Pixabay API Key:"
+
+msgid "Enter your Pixabay API key to use Pixabay as the image source."
+msgstr "Nhập Pixabay API key để dùng Pixabay làm nguồn ảnh."
+
+msgid "Add New Campaign"
+msgstr "Thêm chiến dịch mới"
+
+msgid "All Campaigns"
+msgstr "Tất cả chiến dịch"
+
+msgid "An overview of your AI generated content and publishing activity."
+msgstr "Tổng quan nội dung AI đã tạo và hoạt động đăng bài."
+
+msgid "Published Posts"
+msgstr "Bài đã đăng"
+
+msgid "Pending Posts"
+msgstr "Bài chờ"
+
+msgid "Draft Posts"
+msgstr "Bài nháp"
+
+msgid "Statistics"
+msgstr "Thống kê"
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Last 7 Days"
+msgstr "7 ngày qua"
+
+msgid "Last 30 Days"
+msgstr "30 ngày qua"
+
+msgid "Last Year"
+msgstr "Năm qua"
+
+msgid "All Time"
+msgstr "Toàn bộ"
+
+msgid "Edit Campaign"
+msgstr "Sửa chiến dịch"
+
+msgid "Add Another Campaign"
+msgstr "Thêm chiến dịch khác"
+
+msgid "You can edit the campaign here. This form will update the campaign."
+msgstr "Chỉnh sửa chiến dịch tại đây."
+
+msgid "Campaign Posts"
+msgstr "Bài viết của chiến dịch"
+
+msgid "Processing"
+msgstr "Đang xử lý"
+
+msgid "Below are the temporary posts generated for this campaign. The progress bar shows the completion percentage of the post."
+msgstr "Danh sách bài tạm của chiến dịch. Thanh tiến độ cho biết phần trăm hoàn thành."
+
+msgid "Source"
+msgstr "Nguồn"
+
+msgid "Actions"
+msgstr "Thao tác"
+
+msgid "View Source"
+msgstr "Xem nguồn"
+
+msgid "Approve"
+msgstr "Duyệt"
+
+msgid "Regenerate"
+msgstr "Tạo lại"
+
+msgid "No generated posts found for this campaign. Please wait while the posts are being generated. It may take a while. Or maybe already generated and completed the target of this campaign."
+msgstr "Chưa có bài nào cho chiến dịch này. Vui lòng đợi, việc tạo bài có thể mất một lúc. Hoặc chiến dịch đã đạt mục tiêu."
+
+msgid "Run Campaign"
+msgstr "Chạy chiến dịch"
+
+msgid "Save Changes"
+msgstr "Lưu thay đổi"
+
+msgid "Completed"
+msgstr "Hoàn thành"
+
+msgid "No completed posts found for this campaign."
+msgstr "Chưa có bài hoàn thành cho chiến dịch này."
+
+msgid "Invalid post."
+msgstr "Bài viết không hợp lệ."
+
+msgid "Select Featured Image"
+msgstr "Chọn ảnh đại diện"
+
+msgid "No images found."
+msgstr "Không tìm thấy ảnh."
+
+msgid "Set Featured Image"
+msgstr "Đặt ảnh đại diện"
+
+msgid "General Settings"
+msgstr "Cài đặt chung"
+
+msgid "The following options are the general settings for the Content Writer HPB plugin."
+msgstr "Các tuỳ chọn chung của plugin Content Writer HPB."
+
+msgid "Default Host:"
+msgstr "Nguồn tìm kiếm mặc định:"
+
+msgid "https://www.bing.com/"
+msgstr "https://www.bing.com/"
+
+msgid "Enter the default host URL. This will be used as a default host while generating the content."
+msgstr "Nhập URL nguồn tìm kiếm mặc định dùng khi tạo nội dung."
+
+msgid "Logs Settings"
+msgstr "Cài đặt nhật ký"
+
+msgid "Log Retention Period:"
+msgstr "Thời gian lưu nhật ký:"
+
+msgid "Keep Forever"
+msgstr "Giữ vĩnh viễn"
+
+msgid "Daily"
+msgstr "Hằng ngày"
+
+msgid "7 Days"
+msgstr "7 ngày"
+
+msgid "15 Days"
+msgstr "15 ngày"
+
+msgid "30 Days"
+msgstr "30 ngày"
+
+msgid "60 Days"
+msgstr "60 ngày"
+
+msgid "90 Days"
+msgstr "90 ngày"
+
+msgid "180 Days"
+msgstr "180 ngày"
+
+msgid "365 Days"
+msgstr "365 ngày"
+
+msgid "Select the log retention period. Logs older than the selected period will be automatically deleted. Default is 30 days."
+msgstr "Chọn thời gian lưu nhật ký. Nhật ký cũ hơn sẽ tự động bị xoá. Mặc định 30 ngày."
+
+msgid "SEO Integration"
+msgstr "Tích hợp SEO"
+
+msgid "AI-generated posts include an SEO title, meta description, and focus keyword. When a supported SEO plugin is active, the data is written directly into it."
+msgstr "Bài do AI tạo có sẵn tiêu đề SEO, mô tả meta và từ khoá chính. Nếu có plugin SEO được hỗ trợ, dữ liệu sẽ ghi thẳng vào plugin đó."
+
+msgid "Detected SEO Plugin:"
+msgstr "Plugin SEO phát hiện:"
+
+msgid "SEO data for generated posts is written to this plugin automatically on publish."
+msgstr "Dữ liệu SEO của bài tạo ra sẽ tự ghi vào plugin này khi đăng."
+
+msgid "None (Yoast SEO, Rank Math, All in One SEO, and SEOPress are supported)"
+msgstr "Không có (hỗ trợ Yoast SEO, Rank Math, All in One SEO, SEOPress)"
+
+msgid "SEO data is stored with each generated post and applied automatically as soon as a supported SEO plugin is activated for newly published posts."
+msgstr "Dữ liệu SEO được lưu cùng mỗi bài và tự áp dụng cho bài mới ngay khi kích hoạt plugin SEO được hỗ trợ."
+
+msgid "Meta Description Fallback:"
+msgstr "Meta description dự phòng:"
+
+msgid "Output a basic meta description tag for generated posts when no SEO plugin is active"
+msgstr "Xuất thẻ meta description cơ bản cho bài tạo ra khi không có plugin SEO"
+
+msgid "Automatically disabled while a supported SEO plugin is active, so tags are never emitted twice."
+msgstr "Tự tắt khi có plugin SEO hoạt động để không xuất thẻ hai lần."
+
+msgid "Miscellaneous Settings"
+msgstr "Cài đặt khác"
+
+msgid "The following options are the miscellaneous settings for the Content Writer HPB instant content generation feature."
+msgstr "Các tuỳ chọn khác cho tính năng tạo nội dung nhanh của Content Writer HPB."
+
+msgid "API Model:"
+msgstr "Model API:"
+
+msgid "Select the AI model to generate content using the instant content Generation feature."
+msgstr "Chọn model AI dùng cho tính năng tạo nội dung nhanh."
+
+msgid "Enable Image Generation:"
+msgstr "Bật tạo ảnh:"
+
+msgid "Enable Thumbnail Image Generation"
+msgstr "Bật tạo ảnh đại diện"
+
+msgid "Enable to activate the thumbnail image generation feature. AI generated content will have a featured image. This feature requires the Pexels API key."
+msgstr "Bật để tự tạo ảnh đại diện cho bài AI. Cần Pexels API key."
+
+msgid "Enable Redirection:"
+msgstr "Bật chuyển hướng:"
+
+msgid "Enable Redirection"
+msgstr "Bật chuyển hướng"
+
+msgid "Enable to redirect to the edit page after successful generation of content from the \"Generate Content\" page."
+msgstr "Bật để tự chuyển sang trang sửa bài sau khi tạo nội dung thành công từ trang \"Tạo nội dung\"."
+
+msgid "Configure API Settings"
+msgstr "Cấu hình API"
+
+msgid "You can generate content here. This form will generate content based on the below configurations."
+msgstr "Tạo nội dung tại đây theo các thiết lập bên dưới."
+
+msgid "Prompt"
+msgstr "Yêu cầu (prompt)"
+
+msgid "Write a detailed, well-structured article on..."
+msgstr "Viết một bài chi tiết, bố cục rõ ràng về..."
+
+msgid "Enter the prompt title to generate content. Please, start with \"Write an article on...\""
+msgstr "Nhập yêu cầu để tạo nội dung. Hãy bắt đầu bằng \"Viết một bài về...\""
+
+msgid "Related Keywords"
+msgstr "Từ khoá liên quan"
+
+msgid "Enter the related keywords to generate the article content. Separate each keyword with a comma."
+msgstr "Nhập từ khoá liên quan cho bài, cách nhau bằng dấu phẩy."
+
+msgid "Prompt Type"
+msgstr "Loại prompt"
+
+msgid "Completion"
+msgstr "Completion"
+
+msgid "Select the type of prompt to generate the article content."
+msgstr "Chọn loại prompt để tạo bài."
+
+msgid "Select the language of the article."
+msgstr "Chọn ngôn ngữ bài viết."
+
+msgid "Min Words"
+msgstr "Số từ tối thiểu"
+
+msgid "Enter the minimum words to generate the article content. Leave empty for default. *Keep it lower for reducing unexpected results."
+msgstr "Nhập số từ tối thiểu. Để trống dùng mặc định. *Nên để thấp để tránh kết quả ngoài ý muốn."
+
+msgid "Below fields are optional for ChatGPT API"
+msgstr "Các trường dưới đây không bắt buộc với ChatGPT API"
+
+msgid "System Tone"
+msgstr "Giọng hệ thống"
+
+msgid "Select the system tone for the ChatGPT API. Leave empty for default. For best results, use a tone that matches the content. Example: \"You are an expert SEO content writer. Generate factually accurate, engaging, and well-structured articles optimized for readability and search engines.\""
+msgstr "Giọng hệ thống cho ChatGPT API. Để trống dùng mặc định. Nên chọn giọng phù hợp với nội dung. Ví dụ: \"You are an expert SEO content writer...\""
+
+msgid "Max Tokens"
+msgstr "Số token tối đa"
+
+msgid "Enter the maximum tokens for the ChatGPT API. Leave empty for default. *Try to keep it at least 8000 for better results."
+msgstr "Số token tối đa cho ChatGPT API. Để trống dùng mặc định. *Nên từ 8000 trở lên để có kết quả tốt."
+
+msgid "Temperature"
+msgstr "Temperature"
+
+msgid "Enter the temperature for the ChatGPT API. Leave empty for default. Example: 0.7"
+msgstr "Temperature cho ChatGPT API. Để trống dùng mặc định. Ví dụ: 0.7"
+
+msgid "Publish content as"
+msgstr "Đăng bài dưới dạng"
+
+msgid "The following information will help you generate API keys to use with the Content Writer HPB plugin."
+msgstr "Hướng dẫn lấy API key để dùng với Content Writer HPB."
+
+msgid "Here's how you can generate Google Gemini API key:"
+msgstr "Cách lấy API key Google Gemini:"
+
+msgid "Here's a step-by-step guide to obtaining a free API key for Google Gemini and using it in Google AI Studio:"
+msgstr "Hướng dẫn từng bước lấy API key miễn phí của Google Gemini trong Google AI Studio:"
+
+msgid "Visit the Google AI API KEY landing page"
+msgstr "Truy cập trang Google AI API KEY"
+
+msgid "Google Cloud Platform"
+msgstr "Google Cloud Platform"
+
+msgid "Under section \"Get a Gemini API key\", click on the \"Get  a Gemini API key in Google AI Studio\" button."
+msgstr "Ở mục \"Get a Gemini API key\", bấm nút \"Get a Gemini API key in Google AI Studio\"."
+
+msgid "Create Google Gemini API Key in Google AI Studio:"
+msgstr "Tạo API key Gemini trong Google AI Studio:"
+
+msgid "If you do previous step correctly, you will be redirected to Google AI Studio where you can create a new project and generate an API key or click on the bellow link to visit Google AI Studio directly."
+msgstr "Nếu làm đúng bước trên, bạn sẽ được chuyển sang Google AI Studio để tạo project và API key, hoặc bấm link bên dưới để vào thẳng Google AI Studio."
+
+msgid "Google AI Studio/App/API Key"
+msgstr "Google AI Studio/App/API Key"
+
+msgid "Simply click on the \"Create API Key\" button to generate a new API key. While creating the API key, you may need to create a new project in Google AI Studio and enable the Gemini API. There are no charges for using the Gemini API if you chose the free module."
+msgstr "Bấm \"Create API Key\" để tạo key mới. Có thể cần tạo project mới và bật Gemini API. Gói miễn phí không mất phí."
+
+msgid "Copy the API Key"
+msgstr "Sao chép API key"
+
+msgid "After creating the API key, copy the key and save it in a secure location. You also have the opportunity to get the API key later from that page. The list of API keys will be displayed in the Google AI Studio."
+msgstr "Sau khi tạo, sao chép key và lưu ở nơi an toàn. Bạn có thể xem lại danh sách key trong Google AI Studio."
+
+msgid "List of API key's"
+msgstr "Danh sách API key"
+
+msgid "Important Notes:"
+msgstr "Lưu ý quan trọng:"
+
+msgid "Free Usage Limits: Be aware of the free usage limits for the Gemini API. Exceeding these limits may incur charges."
+msgstr "Giới hạn miễn phí: Gemini API có hạn mức miễn phí, vượt quá có thể bị tính phí."
+
+msgid "API Usage: Refer to the Gemini API documentation for specific usage guidelines and best practices."
+msgstr "Cách dùng: Xem tài liệu Gemini API để biết hướng dẫn chi tiết."
+
+msgid "Security: Handle your API key securely to prevent unauthorized access."
+msgstr "Bảo mật: Giữ API key cẩn thận, tránh lộ ra ngoài."
+
+msgid "Additional Resources:"
+msgstr "Tài liệu thêm:"
+
+msgid "Gemini APP"
+msgstr "Ứng dụng Gemini"
+
+msgid "Gemini API Documentation"
+msgstr "Tài liệu Gemini API"
+
+msgid "Generative Google AI Studio"
+msgstr "Google AI Studio"
+
+msgid "By following these steps, you can effectively utilize the Gemini API in your Google AI Studio projects. If you encounter any issues or have questions, refer to the official documentation or contact Google Cloud Platform support."
+msgstr "Làm theo các bước trên là dùng được Gemini API. Nếu gặp vấn đề, xem tài liệu chính thức hoặc liên hệ hỗ trợ Google Cloud."
+
+msgid "Here's how you can get ChatGPT OpenAI API key:"
+msgstr "Cách lấy API key ChatGPT OpenAI:"
+
+msgid "Here are the steps to create a ChatGPT OpenAI API key:"
+msgstr "Các bước tạo API key ChatGPT OpenAI:"
+
+msgid "Sign Up/Log In: Go to OpenAI.com and create an account or log in."
+msgstr "Đăng ký/Đăng nhập: Vào OpenAI.com tạo tài khoản hoặc đăng nhập."
+
+msgid "OpenAI Website"
+msgstr "Website OpenAI"
+
+msgid "Access API Page: Navigate to the OpenAI API page form the profile dashboard."
+msgstr "Vào trang API: Mở trang OpenAI API từ bảng điều khiển tài khoản."
+
+msgid "Profile => OpenAI API Keys Page"
+msgstr "Tài khoản => Trang OpenAI API Keys"
+
+msgid "Generate API Key: Click \"Create a new secret key\" and copy the generated key (you won’t be able to see it again)."
+msgstr "Tạo API key: Bấm \"Create a new secret key\" và sao chép key (sẽ không xem lại được)."
+
+msgid "You can use this API key to generate content using the Content Writer HPB plugin."
+msgstr "Dùng API key này để tạo nội dung với Content Writer HPB."
+
+msgid "Monitor Usage & Costs: Keep track of your API usage and costs in the OpenAI dashboard."
+msgstr "Theo dõi chi phí: Xem mức dùng và chi phí API trong bảng điều khiển OpenAI."
+
+msgid "You can monitor your API usage and costs in the OpenAI dashboard. This will help you manage your API usage and costs effectively."
+msgstr "Bạn có thể theo dõi mức dùng và chi phí API trong bảng điều khiển OpenAI để quản lý hiệu quả."
+
+msgid "OpenAI API Pricing"
+msgstr "Bảng giá OpenAI API"
+
+msgid "OpenAI API Usage"
+msgstr "Mức dùng OpenAI API"
+
+msgid "Here's how you can generate Pexels API key"
+msgstr "Cách lấy API key Pexels"
+
+msgid "Here are the steps to create a Pexels API key:"
+msgstr "Các bước tạo API key Pexels:"
+
+msgid "Sign Up/Log In: Go to Pexels.com and create an account or log in."
+msgstr "Đăng ký/Đăng nhập: Vào Pexels.com tạo tài khoản hoặc đăng nhập."
+
+msgid "Pexels Website"
+msgstr "Website Pexels"
+
+msgid "Access API Page: Navigate to the Pexels API page."
+msgstr "Vào trang API: Mở trang Pexels API."
+
+msgid "Request API Page"
+msgstr "Trang yêu cầu API"
+
+msgid "Request API Key: Click \"Get Started\" or \"Request an API Key\"."
+msgstr "Yêu cầu API key: Bấm \"Get Started\" hoặc \"Request an API Key\"."
+
+msgid "Fill out the form with your details and click on the \"Request API Key\" button. You will receive an email with your API key."
+msgstr "Điền thông tin và bấm \"Request API Key\". API key sẽ được gửi qua email."
+
+msgid "Get API Key: After approval, you'll receive your API key, visible on the dashboard."
+msgstr "Nhận API key: Sau khi duyệt, key hiển thị trong bảng điều khiển."
+
+msgid "Copy the API key and save it in a secure location. You can use this API key to generate thumbnail images for AI-generated content using the Content Writer HPB plugin."
+msgstr "Sao chép key và lưu ở nơi an toàn. Dùng key này để tạo ảnh đại diện cho bài AI với Content Writer HPB."
+
+msgid "Dashboard: Pexels API Key"
+msgstr "Bảng điều khiển: Pexels API Key"
+
+msgid "Need a hand?"
+msgstr "Cần hỗ trợ?"
+
+msgid "Have a question or run into an issue? Our team is happy to help you get set up."
+msgstr "Có thắc mắc hay gặp lỗi? Đội ngũ HPB Media sẵn sàng hỗ trợ bạn."
+
+msgid "The following options are the image generation settings for the Content Writer HPB."
+msgstr "Các tuỳ chọn tạo ảnh của Content Writer HPB."
+
+msgid "Enable:"
+msgstr "Bật:"
+
+msgid "Enable Image Generation"
+msgstr "Bật tạo ảnh"
+
+msgid "Enable to activate the thumbnail image generation feature. AI generated content will have a featured image. This feature may requires the \"Image Generator\" plugin."
+msgstr "Bật để tự tạo ảnh đại diện cho bài AI. Có thể cần plugin \"Image Generator\"."
+
+msgid "%d posts titles and source links generated successfully."
+msgstr "Đã tạo %d tiêu đề bài và link nguồn."
+
+msgid "Autopilot campaign skipped: the selected AI provider is not configured. Add its API key on the settings page."
+msgstr "Bỏ qua chiến dịch tự động: nhà cung cấp AI chưa cấu hình. Thêm API key ở trang cài đặt."
+
+msgid "Autopilot campaign skipped: at least %d published posts are needed so the AI can learn what your site is about. Publish more content or use a keyword campaign instead."
+msgstr "Bỏ qua chiến dịch tự động: cần ít nhất %d bài đã đăng để AI hiểu website. Hãy đăng thêm bài hoặc dùng chiến dịch theo từ khoá."
+
+msgid "The provider replied with an empty message."
+msgstr "Nhà cung cấp AI trả về nội dung rỗng."
+
+msgid "Autopilot title generation failed. Provider: %1$s. Model: %2$s. Reason: %3$s"
+msgstr "Tạo tiêu đề tự động thất bại. Nhà cung cấp: %1$s. Model: %2$s. Lý do: %3$s"
+
+msgid "Autopilot generated %d article titles matched to your existing site content."
+msgstr "Chế độ tự động đã tạo %d tiêu đề phù hợp với nội dung website."
+
+msgid "No RSS feed link is configured for this campaign. Edit the campaign and add the feed URL."
+msgstr "Chiến dịch chưa có link RSS. Hãy sửa chiến dịch và thêm URL feed."
+
+msgid "Could not fetch the RSS feed %1$s: %2$s"
+msgstr "Không tải được RSS %1$s: %2$s"
+
+msgid "The RSS feed %1$s returned HTTP status %2$d. Check that the URL is correct and publicly reachable."
+msgstr "RSS %1$s trả về mã HTTP %2$d. Kiểm tra URL có đúng và truy cập công khai được không."
+
+msgid "The RSS feed %s returned an empty response."
+msgstr "RSS %s trả về nội dung rỗng."
+
+msgid "The RSS feed %1$s is not valid XML (%2$s). Make sure the URL points to the feed itself, for example https://example.com/feed, and not to a regular page."
+msgstr "RSS %1$s không phải XML hợp lệ (%2$s). URL phải trỏ tới feed, ví dụ https://example.com/feed, không phải trang thường."
+
+msgid "no parser details available"
+msgstr "không có chi tiết lỗi phân tích"
+
+msgid "The RSS feed %s contains no items. Only RSS feeds with <channel><item> entries are supported; Atom feeds are not."
+msgstr "RSS %s không có mục nào. Chỉ hỗ trợ RSS có <channel><item>; không hỗ trợ Atom."
+
+msgid "%d post titles and source links generated from the RSS feed."
+msgstr "Đã tạo %d tiêu đề bài và link nguồn từ RSS."
+
+msgid "No new items found in the RSS feed %s. Every item has already been imported."
+msgstr "Không có mục mới trong RSS %s. Tất cả đã được nhập."
+
+msgid "Post ID %d has no source link, so its content cannot be fetched from the feed."
+msgstr "Bài ID %d không có link nguồn nên không lấy được nội dung từ feed."
+
+msgid "Could not fetch the source article %1$s for post ID %2$d. The page may be unreachable or blocking requests."
+msgstr "Không tải được bài nguồn %1$s cho bài ID %2$d. Trang có thể không truy cập được hoặc chặn yêu cầu."
+
+msgid "No readable article content could be extracted from %1$s for post ID %2$d. The page layout may not be supported."
+msgstr "Không trích xuất được nội dung từ %1$s cho bài ID %2$d. Bố cục trang có thể không được hỗ trợ."
+
+msgid "Could not save the generated content for post ID %1$d: %2$s"
+msgstr "Không lưu được nội dung cho bài ID %1$d: %2$s"
+
+msgid "Every 5 Minutes"
+msgstr "Mỗi 5 phút"
+
+msgid "Every 10 Minutes"
+msgstr "Mỗi 10 phút"
+
+msgid "Every 15 Minutes"
+msgstr "Mỗi 15 phút"
+
+msgid "Every 30 Minutes"
+msgstr "Mỗi 30 phút"
+
+msgid "Deleted temporary post ID %d because it has no title and cannot be processed."
+msgstr "Đã xoá bài tạm ID %d vì không có tiêu đề, không xử lý được."
+
+msgid "The following error occurred while processing campaign ID %1$d: %2$s"
+msgstr "Lỗi khi xử lý chiến dịch ID %1$d: %2$s"
+
+msgid "Created %1$d posts for campaign ID %2$d with title \"%3$s\"."
+msgstr "Đã tạo %1$d bài cho chiến dịch ID %2$d \"%3$s\"."
+
+msgid "Cannot generate content for post ID %1$d with title \"%2$s\": the campaign's AI provider has no API key saved. Add the key on the settings page and the queued posts will resume automatically."
+msgstr "Không tạo được nội dung cho bài ID %1$d \"%2$s\": nhà cung cấp AI của chiến dịch chưa có API key. Thêm key ở trang cài đặt, các bài trong hàng đợi sẽ tự chạy tiếp."
+
+msgid "Failed to generate content for post ID %1$d with title \"%2$s\" after %3$d attempts. Deleting the post."
+msgstr "Tạo nội dung cho bài ID %1$d \"%2$s\" thất bại sau %3$d lần thử. Đang xoá bài."
+
+msgid "Generated content for post ID %1$d with title \"%2$s\"."
+msgstr "Đã tạo nội dung cho bài ID %1$d \"%2$s\"."
+
+msgid "Featured image not generated for post ID %1$d with title \"%2$s\" due to a misconfiguration. Please enter a valid image generation API key, or uncheck \"Generate Thumbnail\" for this campaign. (%3$s)"
+msgstr "Không tạo được ảnh đại diện cho bài ID %1$d \"%2$s\" do cấu hình sai. Nhập API key ảnh hợp lệ hoặc bỏ chọn \"Tạo ảnh đại diện\" cho chiến dịch này. (%3$s)"
+
+msgid "The image source returned no results."
+msgstr "Nguồn ảnh không trả về kết quả."
+
+msgid "Failed to generate thumbnail for post ID %1$d with title \"%2$s\". Error: %3$s"
+msgstr "Không tạo được ảnh đại diện cho bài ID %1$d \"%2$s\". Lỗi: %3$s"
+
+msgid "Photo by %s on Pexels"
+msgstr "Ảnh: %s trên Pexels"
+
+msgid "Generated thumbnail for post ID %1$d with title \"%2$s\"."
+msgstr "Đã tạo ảnh đại diện cho bài ID %1$d \"%2$s\"."
+
+msgid "Published post ID %1$d with title \"%2$s\"."
+msgstr "Đã đăng bài ID %1$d \"%2$s\"."
+
+msgid "Deleted %1$d logs older than %2$d days."
+msgstr "Đã xoá %1$d nhật ký cũ hơn %2$d ngày."
+
+msgid "Pexels"
+msgstr "Pexels"
+
+msgid "Unsplash"
+msgstr "Unsplash"
+
+msgid "Pixabay"
+msgstr "Pixabay"
+
+msgid "Spanish"
+msgstr "Tiếng Tây Ban Nha"
+
+msgid "French"
+msgstr "Tiếng Pháp"
+
+msgid "German"
+msgstr "Tiếng Đức"
+
+msgid "Italian"
+msgstr "Tiếng Ý"
+
+msgid "Portuguese"
+msgstr "Tiếng Bồ Đào Nha"
+
+msgid "Dutch"
+msgstr "Tiếng Hà Lan"
+
+msgid "Polish"
+msgstr "Tiếng Ba Lan"
+
+msgid "Swedish"
+msgstr "Tiếng Thuỵ Điển"
+
+msgid "Greek"
+msgstr "Tiếng Hy Lạp"
+
+msgid "Russian"
+msgstr "Tiếng Nga"
+
+msgid "Ukrainian"
+msgstr "Tiếng Ukraina"
+
+msgid "Turkish"
+msgstr "Tiếng Thổ Nhĩ Kỳ"
+
+msgid "Arabic"
+msgstr "Tiếng Ả Rập"
+
+msgid "Hebrew"
+msgstr "Tiếng Do Thái"
+
+msgid "Hindi"
+msgstr "Tiếng Hindi"
+
+msgid "Bengali"
+msgstr "Tiếng Bengal"
+
+msgid "Indonesian"
+msgstr "Tiếng Indonesia"
+
+msgid "Vietnamese"
+msgstr "Tiếng Việt"
+
+msgid "Thai"
+msgstr "Tiếng Thái"
+
+msgid "Japanese"
+msgstr "Tiếng Nhật"
+
+msgid "Korean"
+msgstr "Tiếng Hàn"
+
+msgid "Chinese (Simplified)"
+msgstr "Tiếng Trung (Giản thể)"
+
+msgid "Professional"
+msgstr "Chuyên nghiệp"
+
+msgid "Conversational"
+msgstr "Trò chuyện"
+
+msgid "Friendly"
+msgstr "Thân thiện"
+
+msgid "Formal"
+msgstr "Trang trọng"
+
+msgid "Casual"
+msgstr "Thoải mái"
+
+msgid "Informative"
+msgstr "Cung cấp thông tin"
+
+msgid "Persuasive"
+msgstr "Thuyết phục"
+
+msgid "Authoritative"
+msgstr "Uy tín"
+
+msgid "Humorous"
+msgstr "Hài hước"
+
+msgid "Technical"
+msgstr "Kỹ thuật"
+
+msgid "The campaign is not found."
+msgstr "Không tìm thấy chiến dịch."
+
+msgid "The campaign target is reached."
+msgstr "Chiến dịch đã đạt mục tiêu."
+
+msgid "Hourly"
+msgstr "Mỗi giờ"
+
+msgid "Twice Daily"
+msgstr "Hai lần mỗi ngày"
+
+msgid "Weekly"
+msgstr "Hằng tuần"
+
+msgid "Monthly"
+msgstr "Hằng tháng"
+
+msgid "Keyword"
+msgstr "Từ khoá"
+
+msgid "Keyword 2"
+msgstr "Từ khoá 2"
+
+msgid "%1$s updated to version %2$s successfully."
+msgstr "Đã cập nhật %1$s lên phiên bản %2$s."
+
+msgid "Please provide a prompt to generate the content."
+msgstr "Vui lòng nhập yêu cầu để tạo nội dung."
+
+msgid "Please configure the API settings. A valid ChatGPT OpenAI API key is required to generate the content."
+msgstr "Vui lòng cấu hình API. Cần API key ChatGPT OpenAI hợp lệ để tạo nội dung."
+
+msgid "Please configure the API settings. A valid Pexels API key is required to generate the images."
+msgstr "Vui lòng cấu hình API. Cần Pexels API key hợp lệ để tạo ảnh."
+
+msgid "An unexpected error occurred while generating the images."
+msgstr "Lỗi không mong muốn khi tạo ảnh."
+
+msgid "Please configure the API settings. A valid Unsplash access key is required to generate the images."
+msgstr "Vui lòng cấu hình API. Cần Unsplash access key hợp lệ để tạo ảnh."
+
+msgid "Please configure the API settings. A valid Pixabay API key is required to generate the images."
+msgstr "Vui lòng cấu hình API. Cần Pixabay API key hợp lệ để tạo ảnh."
+
+msgid "Log message cannot be empty."
+msgstr "Nội dung nhật ký không được để trống."
+
+msgctxt "post type general name"
+msgid "Campaigns"
+msgstr "Chiến dịch"
+
+msgctxt "post type singular name"
+msgid "Campaign"
+msgstr "Chiến dịch"
+
+msgctxt "admin menu"
+msgid "Campaigns"
+msgstr "Chiến dịch"
+
+msgctxt "add new on admin bar"
+msgid "Campaign"
+msgstr "Chiến dịch"
+
+msgctxt "campaign"
+msgid "Add New"
+msgstr "Thêm mới"
+
+msgid "New Campaign"
+msgstr "Chiến dịch mới"
+
+msgid "View Campaign"
+msgstr "Xem chiến dịch"
+
+msgid "Search Campaigns"
+msgstr "Tìm chiến dịch"
+
+msgid "Parent Campaigns:"
+msgstr "Chiến dịch cha:"
+
+msgid "No campaigns found in Trash."
+msgstr "Không có chiến dịch trong thùng rác."
+
+msgctxt "post type general name"
+msgid "Temporary Posts"
+msgstr "Bài tạm"
+
+msgctxt "post type singular name"
+msgid "Temporary Post"
+msgstr "Bài tạm"
+
+msgctxt "admin menu"
+msgid "Temporary Posts"
+msgstr "Bài tạm"
+
+msgctxt "add new on admin bar"
+msgid "Temporary Post"
+msgstr "Bài tạm"
+
+msgctxt "temporary post"
+msgid "Add New"
+msgstr "Thêm mới"
+
+msgid "Add New Temporary Post"
+msgstr "Thêm bài tạm"
+
+msgid "New Temporary Post"
+msgstr "Bài tạm mới"
+
+msgid "Edit Temporary Post"
+msgstr "Sửa bài tạm"
+
+msgid "View Temporary Post"
+msgstr "Xem bài tạm"
+
+msgid "All Temporary Posts"
+msgstr "Tất cả bài tạm"
+
+msgid "Search Temporary Posts"
+msgstr "Tìm bài tạm"
+
+msgid "Parent Temporary Posts:"
+msgstr "Bài tạm cha:"
+
+msgid "No temporary posts found."
+msgstr "Không có bài tạm."
+
+msgid "No temporary posts found in Trash."
+msgstr "Không có bài tạm trong thùng rác."
+
+msgctxt "post type general name"
+msgid "Logs"
+msgstr "Nhật ký"
+
+msgctxt "post type singular name"
+msgid "Log"
+msgstr "Nhật ký"
+
+msgctxt "admin menu"
+msgid "Logs"
+msgstr "Nhật ký"
+
+msgctxt "add new on admin bar"
+msgid "Log"
+msgstr "Nhật ký"
+
+msgctxt "log"
+msgid "Add New"
+msgstr "Thêm mới"
+
+msgid "Add New Log"
+msgstr "Thêm nhật ký"
+
+msgid "New Log"
+msgstr "Nhật ký mới"
+
+msgid "Edit Log"
+msgstr "Sửa nhật ký"
+
+msgid "View Log"
+msgstr "Xem nhật ký"
+
+msgid "All Logs"
+msgstr "Tất cả nhật ký"
+
+msgid "Search Logs"
+msgstr "Tìm nhật ký"
+
+msgid "Parent Logs:"
+msgstr "Nhật ký cha:"
+
+msgid "No logs found in Trash."
+msgstr "Không có nhật ký trong thùng rác."
+
+msgid "You do not have permission to generate content."
+msgstr "Bạn không có quyền tạo nội dung."
+
+msgid "Selected text is required to modify content."
+msgstr "Cần chọn văn bản để chỉnh sửa."
+
+msgid "A topic or set of keywords is required to generate content."
+msgstr "Cần chủ đề hoặc từ khoá để tạo nội dung."
+
+msgid "No AI provider is configured. Please choose Gemini or ChatGPT on the settings page."
+msgstr "Chưa cấu hình nhà cung cấp AI. Chọn Gemini hoặc ChatGPT ở trang cài đặt."
+
+msgid "No API key configured for %s. Please add your API key on the API settings page."
+msgstr "Chưa có API key cho %s. Thêm key ở trang cài đặt API."
+
+msgid "Invalid JSON response from the %s API."
+msgstr "Phản hồi JSON không hợp lệ từ API %s."
+
+msgid "An unexpected error occurred while generating the content."
+msgstr "Lỗi không mong muốn khi tạo nội dung."
+
+msgid "Gemini"
+msgstr "Gemini"
+
+msgid "API key not valid. Please pass a valid API key."
+msgstr "API key không hợp lệ. Vui lòng nhập key đúng."
+
+msgid "No models found or API key not valid. Please pass a valid API key."
+msgstr "Không tìm thấy model hoặc API key không hợp lệ."
+
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+msgid "The %1$s model returned an empty message (finish_reason: %2$s). Try a larger token limit or a different model."
+msgstr "Model %1$s trả về nội dung rỗng (finish_reason: %2$s). Thử tăng giới hạn token hoặc đổi model."
+
+msgid "All in One SEO"
+msgstr "All in One SEO"
+
+msgid "Rank Math"
+msgstr "Rank Math"
+
+msgid "SEOPress"
+msgstr "SEOPress"
+
+msgid "Yoast SEO"
+msgstr "Yoast SEO"
+
+msgid "Make it shorter"
+msgstr "Rút ngắn lại"
+
+msgid "Make it more detailed"
+msgstr "Viết chi tiết hơn"
+
+msgid "Make it more engaging"
+msgstr "Viết hấp dẫn hơn"
+
+msgid "Fix grammar and clarity"
+msgstr "Sửa ngữ pháp, rõ ràng hơn"
+
+msgid "Simplify the language"
+msgstr "Đơn giản hoá câu chữ"
+
+msgid "Make it more professional"
+msgstr "Viết chuyên nghiệp hơn"
+
+msgid "Convert to a bullet list"
+msgstr "Chuyển thành danh sách"
+
+msgid "Optimize for SEO"
+msgstr "Tối ưu SEO"
+
+msgid "Write a compelling intro"
+msgstr "Viết mở bài cuốn hút"
+
+msgid "Explain step by step"
+msgstr "Giải thích từng bước"
+
+msgid "List the key benefits"
+msgstr "Liệt kê lợi ích chính"
+
+msgid "Summarize the topic"
+msgstr "Tóm tắt chủ đề"
+
+msgid "No AI API key is configured yet. Add one to enable content generation."
+msgstr "Chưa có API key AI. Thêm key để bật tạo nội dung."
+
+msgid "Open settings"
+msgstr "Mở cài đặt"
+
+msgid "Prompt suggestions"
+msgstr "Gợi ý yêu cầu"
+
+msgid "Topic or keywords"
+msgstr "Chủ đề hoặc từ khoá"
+
+msgid "e.g. Benefits of remote work for engineering teams"
+msgstr "vd: Kinh nghiệm du lịch Đà Nẵng tự túc"
+
+msgid "Text to work on"
+msgstr "Văn bản cần xử lý"
+
+msgid "Pre-filled from the current block. Adjust if needed."
+msgstr "Lấy sẵn từ khối hiện tại. Chỉnh nếu cần."
+
+msgid "Tip: Ctrl/⌘ + Enter to generate."
+msgstr "Mẹo: Ctrl/⌘ + Enter để tạo."
+
+msgid "Generated content"
+msgstr "Nội dung đã tạo"
+
+msgid "Edit the text below before inserting."
+msgstr "Chỉnh sửa văn bản bên dưới trước khi chèn."
+
+msgid "Insert content"
+msgstr "Chèn nội dung"
+
+msgid "Regenerating…"
+msgstr "Đang tạo lại…"
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Discard"
+msgstr "Bỏ"
+
+msgid "Provide some text to work on."
+msgstr "Hãy nhập văn bản cần xử lý."
+
+msgid "Pick a suggestion or write a prompt to tell the AI what to change."
+msgstr "Chọn gợi ý hoặc viết yêu cầu cho AI biết cần sửa gì."
+
+msgid "Please enter a topic or some keywords."
+msgstr "Vui lòng nhập chủ đề hoặc từ khoá."
+
+msgid "Generation failed. Please try again."
+msgstr "Tạo thất bại. Vui lòng thử lại."
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Generating — this can take up to a minute…"
+msgstr "Đang tạo — có thể mất tới một phút…"
+
+msgid "Review generated content"
+msgstr "Xem lại nội dung đã tạo"
+
+msgid "Regeneration failed. Please try again."
+msgstr "Tạo lại thất bại. Vui lòng thử lại."
+
+msgid "Regenerating — this can take up to a minute…"
+msgstr "Đang tạo lại — có thể mất tới một phút…"
+
+msgid "Generate post content"
+msgstr "Tạo nội dung bài viết"
+
+msgid "Generate content"
+msgstr "Tạo nội dung"
+
+msgid "Could not parse the generated content into blocks."
+msgstr "Không chuyển được nội dung đã tạo thành các khối."
+
+msgid "Generate with Content Writer HPB"
+msgstr "Tạo bằng Content Writer HPB"
+

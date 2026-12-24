@@ -1,0 +1,2520 @@
+# Copyright (C) 2026 HPB Media
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Content Writer HPB 2.4.10\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/content-writer-hpb\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-15T00:51:58+07:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: ai-content-writer\n"
+
+#. Plugin Name of the plugin
+#: content-writer-hpb.php
+#: includes/Admin/Admin.php:43
+#: includes/Admin/Admin.php:44
+#: includes/Admin/ClassicEditor.php:115
+#: includes/Admin/views/admin-header.php:35
+#: includes/Admin/views/admin-header.php:40
+#: includes/Admin/views/admin-header.php:49
+#: includes/Installer.php:82
+#: assets/js/block-editor.js:1
+msgid "Content Writer HPB"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: content-writer-hpb.php
+msgid "https://hmarketing.vn/"
+msgstr ""
+
+#. Description of the plugin
+#: content-writer-hpb.php
+msgid "Công cụ viết bài tự động bằng AI (ChatGPT, Gemini) do HPB Media tuỳ biến — tạo nội dung chuẩn SEO, tự đăng bài theo lịch."
+msgstr ""
+
+#. Author of the plugin
+#: content-writer-hpb.php
+msgid "HPB Media"
+msgstr ""
+
+#: includes/Admin/Actions.php:62
+#: includes/Admin/Actions.php:168
+#: includes/Admin/Actions.php:212
+#: includes/Admin/Actions.php:320
+#: includes/Admin/Actions.php:344
+#: includes/Admin/Actions.php:566
+#: includes/Admin/Actions.php:660
+#: includes/Admin/Actions.php:882
+#: includes/Admin/Actions.php:958
+#: includes/Admin/Actions.php:1001
+#: includes/Admin/Actions.php:1047
+#: includes/Admin/Admin.php:337
+#: includes/Admin/Admin.php:382
+#: includes/Admin/Dashboard.php:36
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/Admin/Actions.php:73
+#: includes/Admin/Actions.php:891
+#: includes/Admin/Actions.php:968
+msgid "Invalid post. Please try again."
+msgstr ""
+
+#: includes/Admin/Actions.php:94
+#: includes/Admin/Actions.php:129
+#: includes/Admin/Actions.php:1019
+msgid "Campaign not found. Please try again."
+msgstr ""
+
+#: includes/Admin/Actions.php:102
+msgid "This post is not finished yet — wait for content and thumbnail generation to complete."
+msgstr ""
+
+#: includes/Admin/Actions.php:111
+msgid "Post approved and published."
+msgstr ""
+
+#: includes/Admin/Actions.php:152
+msgid "Regeneration queued — the content will be rewritten in the background."
+msgstr ""
+
+#: includes/Admin/Actions.php:196
+msgid "General settings saved successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:304
+msgid "API settings saved successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:328
+msgid "Image generation settings saved successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:357
+#: includes/Admin/Actions.php:586
+msgid "Title is required. Please enter the campaign title."
+msgstr ""
+
+#: includes/Admin/Actions.php:363
+#: includes/Admin/Actions.php:592
+msgid "Campaign type is required. Please select the campaign type."
+msgstr ""
+
+#: includes/Admin/Actions.php:369
+#: includes/Admin/Actions.php:598
+msgid "Keywords are required. Please enter the keywords."
+msgstr ""
+
+#: includes/Admin/Actions.php:375
+#: includes/Admin/Actions.php:604
+msgid "RSS feed link is required. Please enter the RSS feed link."
+msgstr ""
+
+#. translators: %d: Number of imported titles.
+#: includes/Admin/Actions.php:408
+#: includes/Admin/Actions.php:637
+#, php-format
+msgid "%d titles imported and queued for content generation."
+msgstr ""
+
+#: includes/Admin/Actions.php:415
+msgid "Campaign added successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:580
+#: includes/Admin/Actions.php:1010
+msgid "Invalid campaign. Please try again."
+msgstr ""
+
+#: includes/Admin/Actions.php:644
+msgid "Campaign updated successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:668
+#: includes/functions.php:513
+msgid "English"
+msgstr ""
+
+#: includes/Admin/Actions.php:675
+#: includes/Admin/views/generate-content.php:86
+#: includes/functions.php:688
+msgid "You are an expert SEO content writer. Generate factually accurate, engaging, and well-structured articles optimized for readability and search engines."
+msgstr ""
+
+#: includes/Admin/Actions.php:683
+msgid "Title is required. Please, start with \"Write an article on...\""
+msgstr ""
+
+#: includes/Admin/Actions.php:689
+msgid "Prompt type is required. Please, select the prompt type."
+msgstr ""
+
+#: includes/Admin/Actions.php:695
+msgid "Language is required. Please, select the language."
+msgstr ""
+
+#: includes/Admin/Actions.php:701
+msgid "Post type is required. Please, select the post type."
+msgstr ""
+
+#: includes/Admin/Actions.php:711
+msgid "Invalid API model. Please configure the API settings."
+msgstr ""
+
+#. translators: %s: Provider label.
+#: includes/Admin/Actions.php:720
+#: includes/Services/AbstractProvider.php:221
+#, php-format
+msgid "Please configure the API settings. A valid %s API key is required to generate the content."
+msgstr ""
+
+#. translators: 1: Prompt Content, 2: SEO/keyword instructions, 3: Language, 4: Min Words
+#: includes/Admin/Actions.php:732
+#, php-format
+msgid ""
+"%1$s with a professional tone. %2$s Ensure the content is engaging, easy to read, and formatted with proper headings (H2, H3), bullet points, and paragraphs.\n"
+"\n"
+"Use %3$s as the language for this article. Keep the word count minimum of %4$s words for the best readability and SEO ranking.\n"
+"\n"
+"The article should include:\n"
+"\n"
+"- A catchy introduction that hooks the reader\n"
+"- Informative body sections with subheadings\n"
+"- A compelling conclusion with key takeaways\n"
+"\n"
+"Avoid fluff, keep sentences concise, and ensure factual accuracy. Where applicable, use industry insights, statistics, and real-world examples. If necessary, cite reliable sources to back up claims. Ensure no AI or robotic tone—the content should feel human-written."
+msgstr ""
+
+#: includes/Admin/Actions.php:747
+#: includes/functions.php:716
+msgid "The article should be optimized for SEO"
+msgstr ""
+
+#: includes/Admin/Actions.php:747
+#: includes/functions.php:716
+msgid "The article should be optimized for SEO, including relevant keywords: "
+msgstr ""
+
+#: includes/Admin/Actions.php:861
+#: includes/Admin/Actions.php:866
+msgid "Content generated successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:897
+msgid "Invalid image. Please select an image."
+msgstr ""
+
+#: includes/Admin/Actions.php:907
+msgid "Invalid image URL. Please try again."
+msgstr ""
+
+#. translators: %s: Error message.
+#: includes/Admin/Actions.php:918
+#, php-format
+msgid "Failed to download the featured image. Error: %s"
+msgstr ""
+
+#: includes/Admin/Actions.php:940
+msgid "Content generated and featured image set successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:977
+msgid "Post deleted successfully."
+msgstr ""
+
+#: includes/Admin/Actions.php:984
+msgid "Failed to delete the post. Please try again."
+msgstr ""
+
+#: includes/Admin/Actions.php:1030
+msgid "Campaign queued to run now. Each run advances the campaign one step (titles, content, featured image, publish), so check the Logs page in a few minutes for progress."
+msgstr ""
+
+#. translators: %s: Image source name.
+#: includes/Admin/Actions.php:1066
+#, php-format
+msgid "%s connection successful."
+msgstr ""
+
+#: includes/Admin/Actions.php:1078
+msgid "Unknown provider."
+msgstr ""
+
+#: includes/Admin/Actions.php:1086
+msgid "No API key saved yet. Save your key first, then test the connection."
+msgstr ""
+
+#. translators: 1: Provider label, 2: Number of models.
+#: includes/Admin/Actions.php:1101
+#, php-format
+msgid "%1$s connection successful. %2$d models available."
+msgstr ""
+
+#: includes/Admin/Admin.php:55
+#: includes/Admin/Admin.php:56
+#: includes/Admin/views/admin-header.php:16
+#: includes/Admin/views/dashboard.php:47
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/Admin.php:82
+#: includes/Admin/Admin.php:83
+#: includes/Admin/views/admin-header.php:17
+#: includes/Admin/views/campaigns.php:15
+msgid "Campaigns"
+msgstr ""
+
+#: includes/Admin/Admin.php:102
+#: includes/Admin/Admin.php:103
+#: includes/Admin/views/generate-content.php:15
+#: includes/Admin/views/generate-content.php:169
+msgid "Generate Content"
+msgstr ""
+
+#: includes/Admin/Admin.php:119
+#: includes/Admin/Admin.php:120
+#: includes/Admin/views/logs.php:15
+msgid "Logs"
+msgstr ""
+
+#: includes/Admin/Admin.php:139
+#: includes/Admin/Admin.php:140
+#: includes/Admin/views/admin-header.php:18
+#: includes/Admin/views/settings.php:19
+#: includes/Plugin.php:144
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/Admin.php:156
+#: includes/Admin/Admin.php:157
+#: includes/Admin/views/admin-header.php:19
+#: includes/Admin/views/help.php:15
+msgid "Help"
+msgstr ""
+
+#: includes/Admin/Admin.php:201
+msgid "Campaigns per page"
+msgstr ""
+
+#: includes/Admin/Admin.php:212
+msgid "Logs per page"
+msgstr ""
+
+#: includes/Admin/Admin.php:310
+msgid "General"
+msgstr ""
+
+#: includes/Admin/Admin.php:311
+msgid "API Settings"
+msgstr ""
+
+#: includes/Admin/Admin.php:312
+msgid "Image Generation"
+msgstr ""
+
+#. translators: %s: number of accounts.
+#: includes/Admin/Admin.php:362
+#: includes/Admin/Admin.php:407
+#, php-format
+msgid "%s item(s) deleted successfully."
+msgstr ""
+
+#: includes/Admin/BlockEditor.php:93
+#: includes/Admin/BlockEditor.php:121
+#: includes/Admin/ClassicEditor.php:125
+#: includes/functions.php:559
+msgid "Default"
+msgstr ""
+
+#: includes/Admin/BlockEditor.php:125
+#: includes/Admin/ClassicEditor.php:126
+msgid "Short"
+msgstr ""
+
+#: includes/Admin/BlockEditor.php:129
+#: includes/Admin/ClassicEditor.php:127
+msgid "Medium"
+msgstr ""
+
+#: includes/Admin/BlockEditor.php:133
+#: includes/Admin/ClassicEditor.php:128
+msgid "Long"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:116
+msgid "Write new content"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:117
+msgid "Rewrite selected text"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:118
+msgid "Paragraph"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:119
+msgid "Full article"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:120
+msgid "Topic / keywords"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:121
+msgid "Additional instructions (optional)"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:122
+#: assets/js/block-editor.js:1
+msgid "Tone"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:123
+#: assets/js/block-editor.js:1
+msgid "Length"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:124
+#: includes/Admin/views/generate-content.php:59
+#: assets/js/block-editor.js:1
+msgid "Language"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:129
+msgid "Generate"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:130
+#: assets/js/block-editor.js:1
+msgid "Generating…"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:131
+msgid "Insert"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:132
+msgid "Cancel"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:133
+msgid "Please enter a topic or keywords."
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:134
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:135
+msgid "No AI provider is configured yet. Add your API key on the settings page."
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:136
+msgid "Open Settings"
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:137
+msgid "Select some text in the editor first to rewrite it."
+msgstr ""
+
+#: includes/Admin/ClassicEditor.php:159
+msgid "AI Writer"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:144
+#: includes/PostTypes.php:46
+msgid "No campaigns found."
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:157
+msgid "Name"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:158
+msgid "Description"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:159
+#: includes/Admin/views/edit-campaign.php:314
+msgid "Progress"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:160
+msgid "Activity"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:161
+#: includes/Admin/views/edit-campaign.php:315
+#: includes/Admin/views/generate-content.php:152
+msgid "Status"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:162
+#: includes/Admin/ListTables/LogsListTable.php:127
+msgid "Date"
+msgstr ""
+
+#. translators: %d: key id.
+#: includes/Admin/ListTables/CampaignsListTable.php:223
+#: includes/Admin/ListTables/LogsListTable.php:187
+#, php-format
+msgid "ID: %d"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:224
+msgid "Edit"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:225
+#: includes/Admin/ListTables/CampaignsListTable.php:238
+#: includes/Admin/ListTables/LogsListTable.php:188
+#: includes/Admin/ListTables/LogsListTable.php:201
+#: includes/Admin/views/edit-campaign.php:377
+#: includes/functions.php:1091
+msgid "Delete"
+msgstr ""
+
+#. translators: 1: Published posts. 2: Campaign target.
+#: includes/Admin/ListTables/CampaignsListTable.php:276
+#, php-format
+msgid "%1$d / %2$d published"
+msgstr ""
+
+#. translators: %d: Number of posts in progress.
+#: includes/Admin/ListTables/CampaignsListTable.php:284
+#, php-format
+msgid "%d in progress"
+msgstr ""
+
+#. translators: %s: Human-readable time difference.
+#: includes/Admin/ListTables/CampaignsListTable.php:311
+#, php-format
+msgid "Last run: %s ago"
+msgstr ""
+
+#. translators: %s: Human-readable time difference.
+#: includes/Admin/ListTables/CampaignsListTable.php:320
+#, php-format
+msgid "Next run: in %s"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:328
+msgid "View logs"
+msgstr ""
+
+#: includes/Admin/ListTables/CampaignsListTable.php:347
+#: includes/Admin/views/add-campaign.php:295
+#: includes/Admin/views/edit-campaign.php:417
+msgid "Active"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsListTable.php:111
+#: includes/PostTypes.php:138
+msgid "No logs found."
+msgstr ""
+
+#: includes/Admin/ListTables/LogsListTable.php:124
+#: includes/Admin/views/add-campaign.php:334
+#: includes/Admin/views/edit-campaign.php:459
+#: includes/Admin/views/generate-content.php:115
+msgid "Type"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsListTable.php:125
+msgid "Log"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsListTable.php:126
+msgid "Related Event"
+msgstr ""
+
+#: includes/Admin/Notices.php:136
+msgid "Learn More"
+msgstr ""
+
+#: includes/Admin/Notices.php:157
+msgid "Remind Me Later"
+msgstr ""
+
+#: includes/Admin/Notices.php:161
+msgid "Dismiss (Never Show Again)"
+msgstr ""
+
+#: includes/Admin/Notices.php:287
+#: includes/Admin/Notices.php:316
+msgid "Permission denied."
+msgstr ""
+
+#: includes/Admin/Notices.php:294
+#: includes/Admin/Notices.php:323
+msgid "Invalid notice ID."
+msgstr ""
+
+#: includes/Admin/Notices.php:303
+msgid "Notice dismissed successfully."
+msgstr ""
+
+#: includes/Admin/Notices.php:343
+msgid "You will be reminded later."
+msgstr ""
+
+#: includes/Admin/Settings.php:75
+msgid "Activate"
+msgstr ""
+
+#: includes/Admin/Settings.php:81
+msgid "Install"
+msgstr ""
+
+#: includes/Admin/Settings.php:89
+msgid "Image Generator icon"
+msgstr ""
+
+#: includes/Admin/Settings.php:91
+msgid "Image Generator"
+msgstr ""
+
+#: includes/Admin/Settings.php:92
+msgid "AI featured image, thumbnail and automatic image creator."
+msgstr ""
+
+#: includes/Admin/Settings.php:97
+msgid "It looks like you haven't installed the <strong>Image Generator</strong> plugin yet. Please install it to use the Image Generator feature. The Image Generator plugin is developed by the same team and works seamlessly with the <strong>Content Writer HPB</strong> plugin to provide you with AI-generated featured images for your content."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:19
+#: includes/Admin/views/add-campaign.php:326
+msgid "Add Campaign"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:21
+msgid "Go Back"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:24
+msgid "You can create a new campaign here. This form will create a new campaign."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:33
+#: includes/Admin/views/edit-campaign.php:36
+#: includes/Admin/views/edit-campaign.php:313
+msgid "Title"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:38
+#: includes/Admin/views/edit-campaign.php:41
+msgid "Enter the campaign title."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:46
+#: includes/Admin/views/edit-campaign.php:49
+msgid "Campaign Details"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:50
+#: includes/Admin/views/edit-campaign.php:54
+msgid "Campaign Type"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:53
+#: includes/Admin/views/edit-campaign.php:57
+msgid "Articles"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:54
+#: includes/Admin/views/edit-campaign.php:58
+msgid "RSS Feed"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:55
+#: includes/Admin/views/edit-campaign.php:59
+msgid "Autopilot — Analyze My Site"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:68
+#: includes/Admin/views/edit-campaign.php:72
+msgid "Select the campaign type to generate the campaign content."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:72
+#: includes/Admin/views/edit-campaign.php:78
+msgid "AI Provider"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:87
+#: includes/Admin/views/edit-campaign.php:93
+msgid "Autopilot needs no keywords — it analyzes your existing published content and writes new articles that match your site. Choose which AI provider writes them."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:91
+#: includes/Admin/views/edit-campaign.php:97
+msgid "Campaign Host"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:94
+#: includes/Admin/views/edit-campaign.php:100
+msgid "Bing.com"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:95
+#: includes/Admin/views/edit-campaign.php:101
+msgid "Bing.com/news"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:99
+#: includes/Admin/views/edit-campaign.php:105
+msgid "Choose the campaign host. This will be used to scrape the content from the host. Configure the default host in the settings page. Currently, we allow only Bing as a host."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:103
+#: includes/Admin/views/edit-campaign.php:111
+msgid "Campaign Source"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:106
+#: includes/Admin/views/add-campaign.php:114
+#: includes/Admin/views/edit-campaign.php:114
+#: includes/Admin/views/edit-campaign.php:122
+msgid "Keywords"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:110
+#: includes/Admin/views/edit-campaign.php:118
+msgid "Select the campaign source. This will be used to generate the campaign content."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:116
+#: includes/Admin/views/add-campaign.php:187
+#: includes/Admin/views/edit-campaign.php:124
+#: includes/Admin/views/edit-campaign.php:195
+#: includes/Admin/views/generate-content.php:40
+msgid "keyword, keyword 2, keyword 3, ..."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:119
+#: includes/Admin/views/edit-campaign.php:127
+msgid "Enter the keywords to generate the campaign content. Separate each keyword with a comma."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:123
+#: includes/Admin/views/edit-campaign.php:131
+msgid "RSS Feed Link"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:125
+#: includes/Admin/views/edit-campaign.php:133
+msgid "https://www.example.com/feed"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:128
+#: includes/Admin/views/edit-campaign.php:136
+msgid "Enter the RSS feed link. This will be used to generate the content from the RSS feed."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:132
+#: includes/Admin/views/edit-campaign.php:140
+msgid "Content Language"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:141
+#: includes/Admin/views/edit-campaign.php:149
+msgid "Select the language the AI should write the articles in."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:145
+#: includes/Admin/views/edit-campaign.php:153
+msgid "Writing Tone"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:154
+#: includes/Admin/views/edit-campaign.php:162
+msgid "Select the writing style the AI should use for the articles."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:158
+#: includes/Admin/views/edit-campaign.php:166
+msgid "Import Titles"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:160
+#: includes/Admin/views/edit-campaign.php:168
+msgid ""
+"First article title\n"
+"Second article title\n"
+"..."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:163
+#: includes/Admin/views/edit-campaign.php:171
+msgid "Optional: paste your own article titles, one per line. They are queued for AI content generation on the next campaign run (duplicates are skipped) and count toward the campaign target."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:181
+#: includes/Admin/views/edit-campaign.php:189
+msgid "Content Filtering"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:185
+#: includes/Admin/views/edit-campaign.php:193
+msgid "Block Keywords"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:190
+#: includes/Admin/views/edit-campaign.php:198
+msgid "Enter the keywords to block. Separate each keyword with a comma. This will be used to filter the content while generating the content. Remember, this is case sensitive."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:194
+#: includes/Admin/views/edit-campaign.php:202
+msgid "Search Replace"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:200
+#: includes/Admin/views/campaigns.php:24
+#: includes/Admin/views/edit-campaign.php:208
+msgid "Search"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:203
+#: includes/Admin/views/edit-campaign.php:211
+msgid "Replace"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:220
+#: includes/Admin/views/edit-campaign.php:234
+msgid "Add Row"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:228
+#: includes/Admin/views/edit-campaign.php:242
+msgid "Enter the search and replace keywords to filter the content. Click on the Add Row button to add more rows. Remember to use the search and replace keywords in the correct format. For example, if you want to replace \"hello\" with \"hi\", enter \"hello\" in the search field and \"hi\" in the replace field. It is case sensitive."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:232
+#: includes/Admin/views/edit-campaign.php:246
+msgid "HTML Cleaner – Remove by Selector"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:234
+#: includes/Admin/views/edit-campaign.php:248
+msgid ".class-name, #id, div.class-name, ..."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:237
+#: includes/Admin/views/edit-campaign.php:251
+msgid "Enter the HTML selectors to remove content from the generated HTML dom elements. Separate each selector with a comma."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:245
+#: includes/Admin/views/edit-campaign.php:259
+msgid "Insert Content"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:249
+#: includes/Admin/views/edit-campaign.php:264
+msgid "Position"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:252
+#: includes/Admin/views/edit-campaign.php:267
+msgid "None (Do not insert)"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:253
+#: includes/Admin/views/edit-campaign.php:268
+msgid "Before Content"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:254
+#: includes/Admin/views/edit-campaign.php:269
+msgid "After Content"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:258
+#: includes/Admin/views/edit-campaign.php:273
+msgid "Select the position to insert your custom content."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:262
+#: includes/Admin/views/edit-campaign.php:277
+msgid "Content"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:264
+#: includes/Admin/views/edit-campaign.php:279
+msgid "Enter your custom content here..."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:267
+#: includes/Admin/views/edit-campaign.php:282
+msgid "Enter your custom content to insert into the generated content depending on the selected position. You can use HTML tags to format your content."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:277
+#: includes/Admin/views/edit-campaign.php:399
+msgid "Campaign Actions"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:281
+#: includes/Admin/views/edit-campaign.php:403
+msgid "Campaign Target"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:287
+#: includes/Admin/views/edit-campaign.php:409
+msgid "Target number of posts to generate."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:292
+#: includes/Admin/views/edit-campaign.php:414
+msgid "Campaign Status"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:296
+#: includes/Admin/views/add-campaign.php:371
+#: includes/Admin/views/edit-campaign.php:418
+#: includes/Admin/views/edit-campaign.php:496
+#: includes/Admin/views/generate-content.php:156
+msgid "Draft"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:297
+#: includes/Admin/views/add-campaign.php:372
+#: includes/Admin/views/edit-campaign.php:419
+#: includes/Admin/views/edit-campaign.php:497
+#: includes/Admin/views/generate-content.php:157
+msgid "Pending"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:301
+#: includes/Admin/views/edit-campaign.php:423
+#: includes/Admin/views/generate-content.php:161
+msgid "Select the status of the campaign."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:305
+#: includes/Admin/views/edit-campaign.php:427
+msgid "Campaign Frequency"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:318
+#: includes/Admin/views/edit-campaign.php:440
+msgid "Select the frequency to run the campaign automatically."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:333
+#: includes/Admin/views/edit-campaign.php:458
+msgid "Publish Content as"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:340
+#: includes/Admin/views/edit-campaign.php:465
+#: includes/Admin/views/generate-content.php:121
+msgid "Post Type"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:360
+#: includes/Admin/views/edit-campaign.php:485
+#: includes/Admin/views/generate-content.php:141
+msgid "Select the post type to publish the content."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:365
+#: includes/Admin/views/edit-campaign.php:490
+msgid "Completed Post Status"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:370
+#: includes/Admin/views/edit-campaign.php:495
+#: includes/Admin/views/generate-content.php:155
+msgid "Publish"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:376
+#: includes/Admin/views/edit-campaign.php:501
+msgid "Select the status of the generated posts. This will be used while publishing the generated posts."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:380
+#: includes/Admin/views/edit-campaign.php:505
+msgid "Post Author"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:388
+#: includes/Admin/views/edit-campaign.php:514
+msgid "Campaign creator (default)"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:395
+#: includes/Admin/views/edit-campaign.php:521
+msgid "Published posts will be attributed to this author."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:399
+#: includes/Admin/views/edit-campaign.php:525
+msgid "Categories"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:408
+#: includes/Admin/views/edit-campaign.php:537
+msgid "Published posts will be assigned to the selected categories. Hold Ctrl/Cmd to select multiple. Applies to post types that support categories."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:412
+#: includes/Admin/views/edit-campaign.php:541
+msgid "Tags"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:414
+#: includes/Admin/views/edit-campaign.php:543
+msgid "tag 1, tag 2, ..."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:417
+#: includes/Admin/views/edit-campaign.php:546
+msgid "Comma-separated tags to add to every published post. Applies to post types that support tags."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:425
+#: includes/Admin/views/edit-campaign.php:554
+msgid "Campaign Settings"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:431
+#: includes/Admin/views/edit-campaign.php:560
+msgid "Generate Thumbnail"
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:434
+#: includes/Admin/views/edit-campaign.php:563
+msgid "Enable to generate a thumbnail for the each campaigns generated content."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:440
+#: includes/Admin/views/edit-campaign.php:569
+msgid "Write SEO Meta"
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: includes/Admin/views/add-campaign.php:448
+#: includes/Admin/views/edit-campaign.php:577
+#, php-format
+msgid "AI-generated SEO title, description, and focus keyword are written to %s on publish."
+msgstr ""
+
+#: includes/Admin/views/add-campaign.php:452
+#: includes/Admin/views/edit-campaign.php:581
+msgid "No SEO plugin detected — SEO data is stored with the post and a basic meta description is output on the frontend."
+msgstr ""
+
+#: includes/Admin/views/admin-header.php:44
+msgid "Automatic content generator & auto poster."
+msgstr ""
+
+#: includes/Admin/views/admin-header.php:67
+msgid "Hỗ trợ HPB Media"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:12
+msgid "Gemini API"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:13
+msgid "Configure the Gemini API settings to generation AI content using Google's Gemini."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:17
+msgid "Gemini API Key:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:21
+#: includes/Admin/views/api-settings.php:49
+#: includes/Admin/views/api-settings.php:89
+#: includes/Admin/views/api-settings.php:99
+#: includes/Admin/views/api-settings.php:109
+msgid "Test Connection"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:22
+msgid "Enter your Gemini API key. For security, only the last characters of the saved key are shown — paste a new key to replace it."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:27
+msgid "Gemini AI Model:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:35
+msgid "Select the Gemini AI model. Make sure the API key saved above is valid to load the models."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:40
+msgid "ChatGPT API"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:41
+msgid "Configure the ChatGPT API settings to generation AI content using OpenAI's ChatGPT."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:45
+msgid "ChatGPT API Secret Key:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:50
+msgid "Enter your ChatGPT API secret key. For security, only the last characters of the saved key are shown — paste a new key to replace it."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:55
+msgid "ChatGPT AI Model:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:63
+msgid "Select the ChatGPT AI model to generate content. Make sure the API key saved above is valid to load the models."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:67
+#: includes/Admin/views/image-settings.php:12
+msgid "Image Settings"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:68
+msgid "The following options are the image settings for the Content Writer HPB plugin."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:72
+msgid "Image Source:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:80
+msgid "Select the stock photo service used for featured images. Add the matching API key below."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:85
+msgid "Pexels API Key:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:90
+msgid "Enter your Pexels API key. This key is required to generate thumbnails images for the AI generated content."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:95
+msgid "Unsplash Access Key:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:100
+msgid "Enter your Unsplash access key to use Unsplash as the image source."
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:105
+msgid "Pixabay API Key:"
+msgstr ""
+
+#: includes/Admin/views/api-settings.php:110
+msgid "Enter your Pixabay API key to use Pixabay as the image source."
+msgstr ""
+
+#: includes/Admin/views/campaigns.php:17
+#: includes/Admin/views/dashboard.php:52
+#: includes/PostTypes.php:39
+msgid "Add New Campaign"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:49
+#: includes/PostTypes.php:43
+msgid "All Campaigns"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:55
+msgid "An overview of your AI generated content and publishing activity."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:64
+msgid "Published Posts"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:73
+msgid "Pending Posts"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:82
+msgid "Draft Posts"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:93
+msgid "Statistics"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:96
+msgid "Today"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:97
+msgid "Last 7 Days"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:98
+msgid "Last 30 Days"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:99
+msgid "Last Year"
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:100
+msgid "All Time"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:22
+#: includes/PostTypes.php:41
+msgid "Edit Campaign"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:24
+msgid "Add Another Campaign"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:27
+msgid "You can edit the campaign here. This form will update the campaign."
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:290
+#: includes/Admin/views/edit-campaign.php:592
+msgid "Campaign Posts"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:291
+msgid "Processing"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:293
+msgid "Below are the temporary posts generated for this campaign. The progress bar shows the completion percentage of the post."
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:316
+msgid "Source"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:317
+#: includes/Admin/views/generate-content.php:148
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:355
+msgid "View Source"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:366
+msgid "Approve"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:372
+#: assets/js/block-editor.js:1
+msgid "Regenerate"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:386
+msgid "No generated posts found for this campaign. Please wait while the posts are being generated. It may take a while. Or maybe already generated and completed the target of this campaign."
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:449
+msgid "Run Campaign"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:451
+#: includes/Admin/views/settings.php:56
+msgid "Save Changes"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:593
+msgid "Completed"
+msgstr ""
+
+#: includes/Admin/views/edit-campaign.php:636
+msgid "No completed posts found for this campaign."
+msgstr ""
+
+#: includes/Admin/views/featured-image.php:15
+msgid "Invalid post."
+msgstr ""
+
+#: includes/Admin/views/featured-image.php:34
+msgid "Select Featured Image"
+msgstr ""
+
+#: includes/Admin/views/featured-image.php:58
+msgid "No images found."
+msgstr ""
+
+#: includes/Admin/views/featured-image.php:65
+msgid "Set Featured Image"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:12
+msgid "General Settings"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:13
+msgid "The following options are the general settings for the Content Writer HPB plugin."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:17
+msgid "Default Host:"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:20
+msgid "https://www.bing.com/"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:21
+msgid "Enter the default host URL. This will be used as a default host while generating the content."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:25
+msgid "Logs Settings"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:29
+msgid "Log Retention Period:"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:34
+msgid "Keep Forever"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:35
+#: includes/functions.php:1049
+msgid "Daily"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:36
+msgid "7 Days"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:37
+msgid "15 Days"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:38
+msgid "30 Days"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:39
+msgid "60 Days"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:40
+msgid "90 Days"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:41
+msgid "180 Days"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:42
+msgid "365 Days"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:44
+msgid "Select the log retention period. Logs older than the selected period will be automatically deleted. Default is 30 days."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:48
+msgid "SEO Integration"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:49
+msgid "AI-generated posts include an SEO title, meta description, and focus keyword. When a supported SEO plugin is active, the data is written directly into it."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:53
+msgid "Detected SEO Plugin:"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:59
+msgid "SEO data for generated posts is written to this plugin automatically on publish."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:61
+msgid "None (Yoast SEO, Rank Math, All in One SEO, and SEOPress are supported)"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:62
+msgid "SEO data is stored with each generated post and applied automatically as soon as a supported SEO plugin is activated for newly published posts."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:68
+msgid "Meta Description Fallback:"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:73
+msgid "Output a basic meta description tag for generated posts when no SEO plugin is active"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:75
+msgid "Automatically disabled while a supported SEO plugin is active, so tags are never emitted twice."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:79
+msgid "Miscellaneous Settings"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:80
+msgid "The following options are the miscellaneous settings for the Content Writer HPB instant content generation feature."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:84
+msgid "API Model:"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:98
+msgid "Select the AI model to generate content using the instant content Generation feature."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:103
+msgid "Enable Image Generation:"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:108
+msgid "Enable Thumbnail Image Generation"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:110
+msgid "Enable to activate the thumbnail image generation feature. AI generated content will have a featured image. This feature requires the Pexels API key."
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:115
+msgid "Enable Redirection:"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:120
+msgid "Enable Redirection"
+msgstr ""
+
+#: includes/Admin/views/general-settings.php:122
+msgid "Enable to redirect to the edit page after successful generation of content from the \"Generate Content\" page."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:17
+msgid "Configure API Settings"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:23
+msgid "You can generate content here. This form will generate content based on the below configurations."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:29
+#: includes/Admin/views/generate-content.php:50
+#: assets/js/block-editor.js:1
+msgid "Prompt"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:31
+msgid "Write a detailed, well-structured article on..."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:34
+msgid "Enter the prompt title to generate content. Please, start with \"Write an article on...\""
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:38
+msgid "Related Keywords"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:43
+msgid "Enter the related keywords to generate the article content. Separate each keyword with a comma."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:47
+msgid "Prompt Type"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:51
+msgid "Completion"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:55
+msgid "Select the type of prompt to generate the article content."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:68
+msgid "Select the language of the article."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:72
+msgid "Min Words"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:77
+msgid "Enter the minimum words to generate the article content. Leave empty for default. *Keep it lower for reducing unexpected results."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:82
+msgid "Below fields are optional for ChatGPT API"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:84
+msgid "System Tone"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:89
+msgid "Select the system tone for the ChatGPT API. Leave empty for default. For best results, use a tone that matches the content. Example: \"You are an expert SEO content writer. Generate factually accurate, engaging, and well-structured articles optimized for readability and search engines.\""
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:93
+msgid "Max Tokens"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:98
+msgid "Enter the maximum tokens for the ChatGPT API. Leave empty for default. *Try to keep it at least 8000 for better results."
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:102
+msgid "Temperature"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:107
+msgid "Enter the temperature for the ChatGPT API. Leave empty for default. Example: 0.7"
+msgstr ""
+
+#: includes/Admin/views/generate-content.php:114
+msgid "Publish content as"
+msgstr ""
+
+#: includes/Admin/views/help.php:17
+msgid "The following information will help you generate API keys to use with the Content Writer HPB plugin."
+msgstr ""
+
+#: includes/Admin/views/help.php:23
+msgid "Here's how you can generate Google Gemini API key:"
+msgstr ""
+
+#: includes/Admin/views/help.php:24
+msgid "Here's a step-by-step guide to obtaining a free API key for Google Gemini and using it in Google AI Studio:"
+msgstr ""
+
+#: includes/Admin/views/help.php:27
+msgid "Visit the Google AI API KEY landing page"
+msgstr ""
+
+#: includes/Admin/views/help.php:28
+msgid "Google Cloud Platform"
+msgstr ""
+
+#: includes/Admin/views/help.php:29
+msgid "Under section \"Get a Gemini API key\", click on the \"Get  a Gemini API key in Google AI Studio\" button."
+msgstr ""
+
+#: includes/Admin/views/help.php:32
+msgid "Create Google Gemini API Key in Google AI Studio:"
+msgstr ""
+
+#: includes/Admin/views/help.php:33
+msgid "If you do previous step correctly, you will be redirected to Google AI Studio where you can create a new project and generate an API key or click on the bellow link to visit Google AI Studio directly."
+msgstr ""
+
+#: includes/Admin/views/help.php:34
+msgid "Google AI Studio/App/API Key"
+msgstr ""
+
+#: includes/Admin/views/help.php:35
+msgid "Simply click on the \"Create API Key\" button to generate a new API key. While creating the API key, you may need to create a new project in Google AI Studio and enable the Gemini API. There are no charges for using the Gemini API if you chose the free module."
+msgstr ""
+
+#: includes/Admin/views/help.php:38
+msgid "Copy the API Key"
+msgstr ""
+
+#: includes/Admin/views/help.php:39
+msgid "After creating the API key, copy the key and save it in a secure location. You also have the opportunity to get the API key later from that page. The list of API keys will be displayed in the Google AI Studio."
+msgstr ""
+
+#: includes/Admin/views/help.php:40
+msgid "List of API key's"
+msgstr ""
+
+#: includes/Admin/views/help.php:43
+msgid "Important Notes:"
+msgstr ""
+
+#: includes/Admin/views/help.php:45
+msgid "Free Usage Limits: Be aware of the free usage limits for the Gemini API. Exceeding these limits may incur charges."
+msgstr ""
+
+#: includes/Admin/views/help.php:46
+msgid "API Usage: Refer to the Gemini API documentation for specific usage guidelines and best practices."
+msgstr ""
+
+#: includes/Admin/views/help.php:47
+msgid "Security: Handle your API key securely to prevent unauthorized access."
+msgstr ""
+
+#: includes/Admin/views/help.php:49
+msgid "Additional Resources:"
+msgstr ""
+
+#: includes/Admin/views/help.php:53
+msgid "Gemini APP"
+msgstr ""
+
+#: includes/Admin/views/help.php:58
+msgid "Gemini API Documentation"
+msgstr ""
+
+#: includes/Admin/views/help.php:63
+msgid "Generative Google AI Studio"
+msgstr ""
+
+#: includes/Admin/views/help.php:67
+msgid "By following these steps, you can effectively utilize the Gemini API in your Google AI Studio projects. If you encounter any issues or have questions, refer to the official documentation or contact Google Cloud Platform support."
+msgstr ""
+
+#: includes/Admin/views/help.php:69
+msgid "Here's how you can get ChatGPT OpenAI API key:"
+msgstr ""
+
+#: includes/Admin/views/help.php:70
+msgid "Here are the steps to create a ChatGPT OpenAI API key:"
+msgstr ""
+
+#: includes/Admin/views/help.php:73
+msgid "Sign Up/Log In: Go to OpenAI.com and create an account or log in."
+msgstr ""
+
+#: includes/Admin/views/help.php:74
+msgid "OpenAI Website"
+msgstr ""
+
+#: includes/Admin/views/help.php:77
+msgid "Access API Page: Navigate to the OpenAI API page form the profile dashboard."
+msgstr ""
+
+#: includes/Admin/views/help.php:78
+msgid "Profile => OpenAI API Keys Page"
+msgstr ""
+
+#: includes/Admin/views/help.php:81
+msgid "Generate API Key: Click \"Create a new secret key\" and copy the generated key (you won’t be able to see it again)."
+msgstr ""
+
+#: includes/Admin/views/help.php:82
+msgid "You can use this API key to generate content using the Content Writer HPB plugin."
+msgstr ""
+
+#: includes/Admin/views/help.php:85
+msgid "Monitor Usage & Costs: Keep track of your API usage and costs in the OpenAI dashboard."
+msgstr ""
+
+#: includes/Admin/views/help.php:86
+msgid "You can monitor your API usage and costs in the OpenAI dashboard. This will help you manage your API usage and costs effectively."
+msgstr ""
+
+#: includes/Admin/views/help.php:87
+msgid "OpenAI API Pricing"
+msgstr ""
+
+#: includes/Admin/views/help.php:88
+msgid "OpenAI API Usage"
+msgstr ""
+
+#: includes/Admin/views/help.php:92
+msgid "Here's how you can generate Pexels API key"
+msgstr ""
+
+#: includes/Admin/views/help.php:93
+msgid "Here are the steps to create a Pexels API key:"
+msgstr ""
+
+#: includes/Admin/views/help.php:96
+msgid "Sign Up/Log In: Go to Pexels.com and create an account or log in."
+msgstr ""
+
+#: includes/Admin/views/help.php:97
+msgid "Pexels Website"
+msgstr ""
+
+#: includes/Admin/views/help.php:100
+msgid "Access API Page: Navigate to the Pexels API page."
+msgstr ""
+
+#: includes/Admin/views/help.php:101
+msgid "Request API Page"
+msgstr ""
+
+#: includes/Admin/views/help.php:104
+msgid "Request API Key: Click \"Get Started\" or \"Request an API Key\"."
+msgstr ""
+
+#: includes/Admin/views/help.php:105
+msgid "Fill out the form with your details and click on the \"Request API Key\" button. You will receive an email with your API key."
+msgstr ""
+
+#: includes/Admin/views/help.php:108
+msgid "Get API Key: After approval, you'll receive your API key, visible on the dashboard."
+msgstr ""
+
+#: includes/Admin/views/help.php:109
+msgid "Copy the API key and save it in a secure location. You can use this API key to generate thumbnail images for AI-generated content using the Content Writer HPB plugin."
+msgstr ""
+
+#: includes/Admin/views/help.php:110
+msgid "Dashboard: Pexels API Key"
+msgstr ""
+
+#: includes/Admin/views/help.php:117
+#: includes/Admin/views/settings.php:85
+msgid "Need a hand?"
+msgstr ""
+
+#: includes/Admin/views/help.php:120
+#: includes/Admin/views/settings.php:88
+msgid "Have a question or run into an issue? Our team is happy to help you get set up."
+msgstr ""
+
+#: includes/Admin/views/help.php:122
+#: includes/Admin/views/settings.php:90
+msgid "Liên hệ HPB Media"
+msgstr ""
+
+#: includes/Admin/views/image-settings.php:13
+msgid "The following options are the image generation settings for the Content Writer HPB."
+msgstr ""
+
+#: includes/Admin/views/image-settings.php:17
+msgid "Enable:"
+msgstr ""
+
+#: includes/Admin/views/image-settings.php:22
+msgid "Enable Image Generation"
+msgstr ""
+
+#: includes/Admin/views/image-settings.php:24
+msgid "Enable to activate the thumbnail image generation feature. AI generated content will have a featured image. This feature may requires the \"Image Generator\" plugin."
+msgstr ""
+
+#. translators: 1: Number of posts generated.
+#: includes/Campaigns/Articles.php:128
+#, php-format
+msgid "%d posts titles and source links generated successfully."
+msgstr ""
+
+#: includes/Campaigns/Autopilot.php:55
+msgid "Autopilot campaign skipped: the selected AI provider is not configured. Add its API key on the settings page."
+msgstr ""
+
+#. translators: %d: Minimum number of published posts.
+#: includes/Campaigns/Autopilot.php:69
+#, php-format
+msgid "Autopilot campaign skipped: at least %d published posts are needed so the AI can learn what your site is about. Publish more content or use a keyword campaign instead."
+msgstr ""
+
+#: includes/Campaigns/Autopilot.php:91
+msgid "The provider replied with an empty message."
+msgstr ""
+
+#. translators: 1: Provider label, 2: Model ID, 3: Error reported by the provider.
+#: includes/Campaigns/Autopilot.php:96
+#, php-format
+msgid "Autopilot title generation failed. Provider: %1$s. Model: %2$s. Reason: %3$s"
+msgstr ""
+
+#. translators: %d: Number of titles generated.
+#: includes/Campaigns/Autopilot.php:149
+#, php-format
+msgid "Autopilot generated %d article titles matched to your existing site content."
+msgstr ""
+
+#: includes/Campaigns/RSSFeed.php:36
+msgid "No RSS feed link is configured for this campaign. Edit the campaign and add the feed URL."
+msgstr ""
+
+#. translators: 1: RSS feed URL. 2: Error message.
+#: includes/Campaigns/RSSFeed.php:50
+#, php-format
+msgid "Could not fetch the RSS feed %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: RSS feed URL. 2: HTTP status code.
+#: includes/Campaigns/RSSFeed.php:67
+#, php-format
+msgid "The RSS feed %1$s returned HTTP status %2$d. Check that the URL is correct and publicly reachable."
+msgstr ""
+
+#. translators: %s: RSS feed URL.
+#: includes/Campaigns/RSSFeed.php:84
+#, php-format
+msgid "The RSS feed %s returned an empty response."
+msgstr ""
+
+#. translators: 1: RSS feed URL. 2: XML parser error message.
+#: includes/Campaigns/RSSFeed.php:108
+#, php-format
+msgid "The RSS feed %1$s is not valid XML (%2$s). Make sure the URL points to the feed itself, for example https://example.com/feed, and not to a regular page."
+msgstr ""
+
+#: includes/Campaigns/RSSFeed.php:110
+msgid "no parser details available"
+msgstr ""
+
+#. translators: %s: RSS feed URL.
+#: includes/Campaigns/RSSFeed.php:126
+#, php-format
+msgid "The RSS feed %s contains no items. Only RSS feeds with <channel><item> entries are supported; Atom feeds are not."
+msgstr ""
+
+#. translators: %d: Number of posts generated.
+#: includes/Campaigns/RSSFeed.php:197
+#, php-format
+msgid "%d post titles and source links generated from the RSS feed."
+msgstr ""
+
+#. translators: %s: RSS feed URL.
+#: includes/Campaigns/RSSFeed.php:212
+#, php-format
+msgid "No new items found in the RSS feed %s. Every item has already been imported."
+msgstr ""
+
+#. translators: %d: Post ID.
+#: includes/Campaigns/RSSFeed.php:246
+#, php-format
+msgid "Post ID %d has no source link, so its content cannot be fetched from the feed."
+msgstr ""
+
+#. translators: 1: Source article URL. 2: Post ID.
+#: includes/Campaigns/RSSFeed.php:264
+#, php-format
+msgid "Could not fetch the source article %1$s for post ID %2$d. The page may be unreachable or blocking requests."
+msgstr ""
+
+#. translators: 1: Source article URL. 2: Post ID.
+#: includes/Campaigns/RSSFeed.php:477
+#, php-format
+msgid "No readable article content could be extracted from %1$s for post ID %2$d. The page layout may not be supported."
+msgstr ""
+
+#. translators: 1: Post ID. 2: Error message.
+#: includes/Campaigns/RSSFeed.php:501
+#, php-format
+msgid "Could not save the generated content for post ID %1$d: %2$s"
+msgstr ""
+
+#: includes/Cron.php:47
+msgid "Every 5 Minutes"
+msgstr ""
+
+#: includes/Cron.php:51
+msgid "Every 10 Minutes"
+msgstr ""
+
+#: includes/Cron.php:55
+msgid "Every 15 Minutes"
+msgstr ""
+
+#: includes/Cron.php:59
+msgid "Every 30 Minutes"
+msgstr ""
+
+#. translators: %d: Post ID.
+#: includes/Cron.php:187
+#, php-format
+msgid "Deleted temporary post ID %d because it has no title and cannot be processed."
+msgstr ""
+
+#. translators: 1: The campaign ID, 2: The Error text
+#: includes/Cron.php:224
+#, php-format
+msgid "The following error occurred while processing campaign ID %1$d: %2$s"
+msgstr ""
+
+#. translators: 1: Number of posts. 2: Campaign ID. 3: Campaign title.
+#: includes/Cron.php:320
+#, php-format
+msgid "Created %1$d posts for campaign ID %2$d with title \"%3$s\"."
+msgstr ""
+
+#. translators: 1: Post ID. 2: Post title.
+#: includes/Cron.php:368
+#, php-format
+msgid "Cannot generate content for post ID %1$d with title \"%2$s\": the campaign's AI provider has no API key saved. Add the key on the settings page and the queued posts will resume automatically."
+msgstr ""
+
+#. translators: 1: Post ID. 2: Post title. 3: Attempts.
+#: includes/Cron.php:404
+#, php-format
+msgid "Failed to generate content for post ID %1$d with title \"%2$s\" after %3$d attempts. Deleting the post."
+msgstr ""
+
+#. translators: 1: Post ID. 2: Post title.
+#: includes/Cron.php:423
+#, php-format
+msgid "Generated content for post ID %1$d with title \"%2$s\"."
+msgstr ""
+
+#. translators: 1: Post ID. 2: Post title. 3: Error message.
+#: includes/Cron.php:455
+#, php-format
+msgid "Featured image not generated for post ID %1$d with title \"%2$s\" due to a misconfiguration. Please enter a valid image generation API key, or uncheck \"Generate Thumbnail\" for this campaign. (%3$s)"
+msgstr ""
+
+#: includes/Cron.php:460
+msgid "The image source returned no results."
+msgstr ""
+
+#. translators: 1: Post ID. 2: Post title. 3: Error message.
+#: includes/Cron.php:487
+#, php-format
+msgid "Failed to generate thumbnail for post ID %1$d with title \"%2$s\". Error: %3$s"
+msgstr ""
+
+#. translators: %s: Photographer name.
+#: includes/Cron.php:511
+#, php-format
+msgid "Photo by %s on Pexels"
+msgstr ""
+
+#. translators: 1: Post ID. 2: Post title.
+#: includes/Cron.php:525
+#, php-format
+msgid "Generated thumbnail for post ID %1$d with title \"%2$s\"."
+msgstr ""
+
+#. translators: 1: Post ID. 2: Post title.
+#: includes/Cron.php:680
+#, php-format
+msgid "Published post ID %1$d with title \"%2$s\"."
+msgstr ""
+
+#. translators: 1: Count. 2: Days.
+#: includes/Cron.php:725
+#, php-format
+msgid "Deleted %1$d logs older than %2$d days."
+msgstr ""
+
+#: includes/functions.php:462
+msgid "Pexels"
+msgstr ""
+
+#: includes/functions.php:463
+msgid "Unsplash"
+msgstr ""
+
+#: includes/functions.php:464
+msgid "Pixabay"
+msgstr ""
+
+#: includes/functions.php:514
+msgid "Spanish"
+msgstr ""
+
+#: includes/functions.php:515
+msgid "French"
+msgstr ""
+
+#: includes/functions.php:516
+msgid "German"
+msgstr ""
+
+#: includes/functions.php:517
+msgid "Italian"
+msgstr ""
+
+#: includes/functions.php:518
+msgid "Portuguese"
+msgstr ""
+
+#: includes/functions.php:519
+msgid "Dutch"
+msgstr ""
+
+#: includes/functions.php:520
+msgid "Polish"
+msgstr ""
+
+#: includes/functions.php:521
+msgid "Swedish"
+msgstr ""
+
+#: includes/functions.php:522
+msgid "Greek"
+msgstr ""
+
+#: includes/functions.php:523
+msgid "Russian"
+msgstr ""
+
+#: includes/functions.php:524
+msgid "Ukrainian"
+msgstr ""
+
+#: includes/functions.php:525
+msgid "Turkish"
+msgstr ""
+
+#: includes/functions.php:526
+msgid "Arabic"
+msgstr ""
+
+#: includes/functions.php:527
+msgid "Hebrew"
+msgstr ""
+
+#: includes/functions.php:528
+msgid "Hindi"
+msgstr ""
+
+#: includes/functions.php:529
+msgid "Bengali"
+msgstr ""
+
+#: includes/functions.php:530
+msgid "Indonesian"
+msgstr ""
+
+#: includes/functions.php:531
+msgid "Vietnamese"
+msgstr ""
+
+#: includes/functions.php:532
+msgid "Thai"
+msgstr ""
+
+#: includes/functions.php:533
+msgid "Japanese"
+msgstr ""
+
+#: includes/functions.php:534
+msgid "Korean"
+msgstr ""
+
+#: includes/functions.php:535
+msgid "Chinese (Simplified)"
+msgstr ""
+
+#: includes/functions.php:560
+msgid "Professional"
+msgstr ""
+
+#: includes/functions.php:561
+msgid "Conversational"
+msgstr ""
+
+#: includes/functions.php:562
+msgid "Friendly"
+msgstr ""
+
+#: includes/functions.php:563
+msgid "Formal"
+msgstr ""
+
+#: includes/functions.php:564
+msgid "Casual"
+msgstr ""
+
+#: includes/functions.php:565
+msgid "Informative"
+msgstr ""
+
+#: includes/functions.php:566
+msgid "Persuasive"
+msgstr ""
+
+#: includes/functions.php:567
+msgid "Authoritative"
+msgstr ""
+
+#: includes/functions.php:568
+msgid "Humorous"
+msgstr ""
+
+#: includes/functions.php:569
+msgid "Technical"
+msgstr ""
+
+#. translators: %s: Writing tone.
+#: includes/functions.php:693
+#, php-format
+msgid "Write in a %s tone."
+msgstr ""
+
+#. translators: 1: Prompt Content, 2: Writing tone, 3: SEO/keyword instructions, 4: Language
+#: includes/functions.php:700
+#, php-format
+msgid ""
+"Write a well-structured article on %1$s with a %2$s tone. %3$s Ensure the content is engaging, easy to read, and formatted with proper headings (H2, H3), bullet points, and paragraphs.\n"
+"\n"
+"Use %4$s as the language for this article.\n"
+"\n"
+"The article should include:\n"
+"\n"
+"- A catchy introduction that hooks the reader\n"
+"- Informative body sections with subheadings\n"
+"- A compelling conclusion with key takeaways\n"
+"\n"
+"Avoid fluff, keep sentences concise, and ensure factual accuracy. Where applicable, use industry insights, statistics, and real-world examples. If necessary, cite reliable sources to back up claims. Ensure no AI or robotic tone—the content should feel human-written."
+msgstr ""
+
+#: includes/functions.php:891
+msgid "The campaign is not found."
+msgstr ""
+
+#: includes/functions.php:944
+msgid "The campaign target is reached."
+msgstr ""
+
+#: includes/functions.php:1047
+msgid "Hourly"
+msgstr ""
+
+#: includes/functions.php:1048
+msgid "Twice Daily"
+msgstr ""
+
+#: includes/functions.php:1050
+msgid "Weekly"
+msgstr ""
+
+#: includes/functions.php:1051
+msgid "Monthly"
+msgstr ""
+
+#: includes/functions.php:1085
+msgid "Keyword"
+msgstr ""
+
+#: includes/functions.php:1088
+msgid "Keyword 2"
+msgstr ""
+
+#. translators: 1: plugin name 2: version number
+#: includes/Installer.php:81
+#, php-format
+msgid "%1$s updated to version %2$s successfully."
+msgstr ""
+
+#: includes/Plugin.php:243
+#: includes/Plugin.php:272
+msgid "Please provide a prompt to generate the content."
+msgstr ""
+
+#: includes/Plugin.php:266
+msgid "Please configure the API settings. A valid ChatGPT OpenAI API key is required to generate the content."
+msgstr ""
+
+#: includes/Plugin.php:361
+msgid "Please configure the API settings. A valid Pexels API key is required to generate the images."
+msgstr ""
+
+#: includes/Plugin.php:372
+#: includes/Plugin.php:403
+#: includes/Plugin.php:453
+#: includes/Plugin.php:502
+msgid "An unexpected error occurred while generating the images."
+msgstr ""
+
+#: includes/Plugin.php:392
+msgid "Please configure the API settings. A valid Unsplash access key is required to generate the images."
+msgstr ""
+
+#: includes/Plugin.php:440
+msgid "Please configure the API settings. A valid Pixabay API key is required to generate the images."
+msgstr ""
+
+#: includes/Plugin.php:520
+msgid "Log message cannot be empty."
+msgstr ""
+
+#: includes/PostTypes.php:34
+msgctxt "post type general name"
+msgid "Campaigns"
+msgstr ""
+
+#: includes/PostTypes.php:35
+msgctxt "post type singular name"
+msgid "Campaign"
+msgstr ""
+
+#: includes/PostTypes.php:36
+msgctxt "admin menu"
+msgid "Campaigns"
+msgstr ""
+
+#: includes/PostTypes.php:37
+msgctxt "add new on admin bar"
+msgid "Campaign"
+msgstr ""
+
+#: includes/PostTypes.php:38
+msgctxt "campaign"
+msgid "Add New"
+msgstr ""
+
+#: includes/PostTypes.php:40
+msgid "New Campaign"
+msgstr ""
+
+#: includes/PostTypes.php:42
+msgid "View Campaign"
+msgstr ""
+
+#: includes/PostTypes.php:44
+msgid "Search Campaigns"
+msgstr ""
+
+#: includes/PostTypes.php:45
+msgid "Parent Campaigns:"
+msgstr ""
+
+#: includes/PostTypes.php:47
+msgid "No campaigns found in Trash."
+msgstr ""
+
+#: includes/PostTypes.php:80
+msgctxt "post type general name"
+msgid "Temporary Posts"
+msgstr ""
+
+#: includes/PostTypes.php:81
+msgctxt "post type singular name"
+msgid "Temporary Post"
+msgstr ""
+
+#: includes/PostTypes.php:82
+msgctxt "admin menu"
+msgid "Temporary Posts"
+msgstr ""
+
+#: includes/PostTypes.php:83
+msgctxt "add new on admin bar"
+msgid "Temporary Post"
+msgstr ""
+
+#: includes/PostTypes.php:84
+msgctxt "temporary post"
+msgid "Add New"
+msgstr ""
+
+#: includes/PostTypes.php:85
+msgid "Add New Temporary Post"
+msgstr ""
+
+#: includes/PostTypes.php:86
+msgid "New Temporary Post"
+msgstr ""
+
+#: includes/PostTypes.php:87
+msgid "Edit Temporary Post"
+msgstr ""
+
+#: includes/PostTypes.php:88
+msgid "View Temporary Post"
+msgstr ""
+
+#: includes/PostTypes.php:89
+msgid "All Temporary Posts"
+msgstr ""
+
+#: includes/PostTypes.php:90
+msgid "Search Temporary Posts"
+msgstr ""
+
+#: includes/PostTypes.php:91
+msgid "Parent Temporary Posts:"
+msgstr ""
+
+#: includes/PostTypes.php:92
+msgid "No temporary posts found."
+msgstr ""
+
+#: includes/PostTypes.php:93
+msgid "No temporary posts found in Trash."
+msgstr ""
+
+#: includes/PostTypes.php:126
+msgctxt "post type general name"
+msgid "Logs"
+msgstr ""
+
+#: includes/PostTypes.php:127
+msgctxt "post type singular name"
+msgid "Log"
+msgstr ""
+
+#: includes/PostTypes.php:128
+msgctxt "admin menu"
+msgid "Logs"
+msgstr ""
+
+#: includes/PostTypes.php:129
+msgctxt "add new on admin bar"
+msgid "Log"
+msgstr ""
+
+#: includes/PostTypes.php:130
+msgctxt "log"
+msgid "Add New"
+msgstr ""
+
+#: includes/PostTypes.php:131
+msgid "Add New Log"
+msgstr ""
+
+#: includes/PostTypes.php:132
+msgid "New Log"
+msgstr ""
+
+#: includes/PostTypes.php:133
+msgid "Edit Log"
+msgstr ""
+
+#: includes/PostTypes.php:134
+msgid "View Log"
+msgstr ""
+
+#: includes/PostTypes.php:135
+msgid "All Logs"
+msgstr ""
+
+#: includes/PostTypes.php:136
+msgid "Search Logs"
+msgstr ""
+
+#: includes/PostTypes.php:137
+msgid "Parent Logs:"
+msgstr ""
+
+#: includes/PostTypes.php:139
+msgid "No logs found in Trash."
+msgstr ""
+
+#: includes/RestAPI.php:110
+msgid "You do not have permission to generate content."
+msgstr ""
+
+#: includes/RestAPI.php:122
+msgid "Selected text is required to modify content."
+msgstr ""
+
+#: includes/RestAPI.php:130
+msgid "A topic or set of keywords is required to generate content."
+msgstr ""
+
+#: includes/RestAPI.php:153
+msgid "No AI provider is configured. Please choose Gemini or ChatGPT on the settings page."
+msgstr ""
+
+#. translators: %s: Provider label.
+#: includes/RestAPI.php:263
+#, php-format
+msgid "No API key configured for %s. Please add your API key on the API settings page."
+msgstr ""
+
+#. translators: %s: Provider label.
+#: includes/Services/AbstractProvider.php:178
+#, php-format
+msgid "Invalid JSON response from the %s API."
+msgstr ""
+
+#: includes/Services/AbstractProvider.php:207
+msgid "An unexpected error occurred while generating the content."
+msgstr ""
+
+#: includes/Services/Gemini.php:41
+msgid "Gemini"
+msgstr ""
+
+#: includes/Services/Gemini.php:105
+#: includes/Services/OpenAI.php:105
+msgid "API key not valid. Please pass a valid API key."
+msgstr ""
+
+#: includes/Services/Gemini.php:112
+#: includes/Services/OpenAI.php:112
+msgid "No models found or API key not valid. Please pass a valid API key."
+msgstr ""
+
+#: includes/Services/OpenAI.php:41
+msgid "ChatGPT"
+msgstr ""
+
+#. translators: 1: Model ID, 2: finish_reason reported by the API.
+#: includes/Services/OpenAI.php:233
+#, php-format
+msgid "The %1$s model returned an empty message (finish_reason: %2$s). Try a larger token limit or a different model."
+msgstr ""
+
+#: includes/Services/SEO/AIOSEO.php:32
+msgid "All in One SEO"
+msgstr ""
+
+#: includes/Services/SEO/RankMath.php:32
+msgid "Rank Math"
+msgstr ""
+
+#: includes/Services/SEO/SEOPress.php:32
+msgid "SEOPress"
+msgstr ""
+
+#: includes/Services/SEO/Yoast.php:32
+msgid "Yoast SEO"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Make it shorter"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Make it more detailed"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Make it more engaging"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Fix grammar and clarity"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Simplify the language"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Make it more professional"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Convert to a bullet list"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Optimize for SEO"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Write a compelling intro"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Explain step by step"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "List the key benefits"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Summarize the topic"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "No AI API key is configured yet. Add one to enable content generation."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Open settings"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Prompt suggestions"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Topic or keywords"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "e.g. Benefits of remote work for engineering teams"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Text to work on"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Pre-filled from the current block. Adjust if needed."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Tip: Ctrl/⌘ + Enter to generate."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Generated content"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Edit the text below before inserting."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Insert content"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Regenerating…"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Copy"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Discard"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Provide some text to work on."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Pick a suggestion or write a prompt to tell the AI what to change."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Please enter a topic or some keywords."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Generation failed. Please try again."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Close"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Generating — this can take up to a minute…"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Review generated content"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Regeneration failed. Please try again."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Regenerating — this can take up to a minute…"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Generate post content"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Generate content"
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Could not parse the generated content into blocks."
+msgstr ""
+
+#: assets/js/block-editor.js:1
+msgid "Generate with Content Writer HPB"
+msgstr ""
