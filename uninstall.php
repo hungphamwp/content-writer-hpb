@@ -5,7 +5,7 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-foreach ( array( 'hpb_tl_cai_dat', 'hpb_tl_gsc', 'hpb_tl_moc', 'hpb_tl_dem_ai', 'hpb_tl_khoa' ) as $hpb_ten ) {
+foreach ( array( 'hpb_tl_cai_dat', 'hpb_tl_gsc', 'hpb_tl_moc', 'hpb_tl_dem_ai', 'hpb_tl_khoa', 'hpb_tl_buoc' ) as $hpb_ten ) {
 	delete_option( $hpb_ten );
 }
 // Các khoá này dùng chung tên với plugin gốc: còn plugin gốc trên web thì để lại cho nó.

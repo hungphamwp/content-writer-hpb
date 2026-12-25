@@ -2,13 +2,23 @@
 
 Plugin WordPress tiếng Việt có trợ lý nội dung tự chạy: tự tìm chủ đề, viết, chấm điểm, sửa lỗi, đăng, đếm khách liên hệ từ từng bài, làm mới bài cũ và gửi báo cáo mỗi tuần.
 
-![Màn hình Trợ lý](hinh/tro-ly.png)
+![Màn hình chính](hinh/tro-ly.png)
+
+## Dùng trong 3 bước
+
+1. **Nối AI**: bấm nút mở trang của Google, tạo khoá, dán vào. Plugin tự kiểm và chuyển bước.
+2. **Giới thiệu**: AI tự đọc web và điền sẵn bạn bán gì, giá bao nhiêu. Bạn chỉ sửa chỗ chưa đúng.
+3. **Bài đầu tiên**: chọn 1 chủ đề AI gợi ý, xem bài được viết từng bước, đọc rồi bấm Đăng.
+
+Sau đó mỗi lần cần bài chỉ việc gõ chủ đề vào ô "Hôm nay viết về gì?". Bài viết xong mở ngay tại chỗ: bấm vào chữ để sửa, đổi ảnh, hoặc bấm "Ngắn gọn hơn", "Thêm ví dụ thực tế" để AI viết lại.
+
+![Đọc và sửa bài tại chỗ](hinh/doc-bai.png)
 
 ## Khác gì so với nối AI vào web qua MCP
 
 Nối MCP thông thường thì AI chỉ làm khi bạn ngồi ra lệnh, và không biết bài nào có khách. Plugin này chạy ngay trên web nên làm được cả khi bạn không mở máy, và vẫn có sẵn cổng MCP cho người thích ra lệnh bằng Claude.
 
-| | Chỉ nối MCP | Content Writer HPB 3 |
+| | Chỉ nối MCP | Content Writer HPB |
 |---|---|---|
 | Tự chạy theo lịch | Không | Có, 1 đến 7 bài mỗi tuần |
 | Kiểm bài trước khi đăng | Tuỳ câu lệnh | Chấm 9 tiêu chí, tự sửa rồi chấm lại |
@@ -30,13 +40,15 @@ Nối MCP thông thường thì AI chỉ làm khi bạn ngồi ra lệnh, và kh
 
 ## Viết bằng Claude, không cần khoá API
 
-Vào **Trợ lý → Kết nối → Tạo khoá kết nối**, chép lệnh và chạy trong Claude Code. Sau đó nhắn "viết 3 bài cho tuần này". Claude viết bằng gói bạn đang dùng, plugin chấm điểm và trả lỗi để Claude sửa. Khoá có 3 mức quyền: chỉ xem, lưu nháp, được đăng.
+Vào **Kết nối → Claude → Tạo khoá kết nối**, chép lệnh và chạy trong Claude Code. Sau đó nhắn "viết 3 bài cho tuần này". Claude viết bằng gói bạn đang dùng, plugin chấm điểm và trả lỗi để Claude sửa. Khoá có 3 mức quyền: chỉ xem, lưu nháp, được đăng.
 
 ![Màn hình Kết nối](hinh/ket-noi.png)
 
 Cổng này dùng khoá gửi trong tiêu đề `Authorization`, hợp với Claude Code, Cursor và ứng dụng cho nhập tiêu đề tuỳ ý. Ứng dụng chỉ hỗ trợ đăng nhập OAuth thì chưa nối được. Từ WordPress 6.9, các công cụ cũng được khai báo qua Abilities API.
 
-## Công cụ khác
+## Công cụ nâng cao
+
+Nằm trong nút **Nâng cao** ở đầu trang.
 
 - **Kế hoạch SEO**: từ 1 chủ đề, AI đề xuất từ khoá, gom cụm bài trụ và bài vệ tinh, xếp lịch 4 đến 12 tuần, xuất CSV.
 - **Chiến dịch**: viết theo lịch từ từ khoá hoặc nguồn RSS.
@@ -51,7 +63,7 @@ Cần WordPress 5.3 và PHP 7.4 trở lên.
 
 1. Tải `content-writer-hpb.zip` ở trang [Releases](https://github.com/hungphamwp/content-writer-hpb/releases/latest).
 2. Trong WordPress vào **Plugin → Cài mới → Tải plugin lên**, chọn file zip rồi kích hoạt.
-3. Vào **Content Writer HPB → Trợ lý** và làm 3 bước: nối AI, điền hồ sơ doanh nghiệp (có nút để AI tự đọc web và điền nháp), chọn nhịp làm việc.
+3. Plugin tự mở màn thiết lập, làm theo 3 bước ở trên.
 
 Khoá API lấy tại [Google AI Studio](https://aistudio.google.com/apikey) hoặc [OpenAI Platform](https://platform.openai.com/api-keys).
 
@@ -66,7 +78,7 @@ Khoá API lấy tại [Google AI Studio](https://aistudio.google.com/apikey) ho�
 
 ## Dữ liệu và riêng tư
 
-- Bộ đếm chỉ chạy sau khi thiết lập Trợ lý hoặc nối MCP. Nó lưu tổng số theo bài và ngày ngay trên web của bạn, không dùng cookie, không lưu IP. Trình duyệt của khách nhớ tạm bài vừa đọc trong phiên để biết bài nào dẫn tới lượt liên hệ. Tắt được trong **Trợ lý → Cài đặt**.
+- Bộ đếm chỉ chạy sau khi thiết lập Trợ lý hoặc nối MCP. Nó lưu tổng số theo bài và ngày ngay trên web của bạn, không dùng cookie, không lưu IP. Trình duyệt của khách nhớ tạm bài vừa đọc trong phiên để biết bài nào dẫn tới lượt liên hệ. Tắt được trong **Cài đặt → Tuỳ chọn thêm**.
 - Hồ sơ doanh nghiệp và nội dung bài được gửi tới bên AI bạn chọn (Google hoặc OpenAI).
 - Telegram, Google Search Console và IndexNow chỉ được gọi khi bạn tự nối hoặc bật. HPB Media không nhận dữ liệu nào từ web của bạn.
 - Khoá Telegram và Search Console được mã hoá bằng khoá bảo mật của WordPress. Khoá MCP chỉ lưu bản băm.

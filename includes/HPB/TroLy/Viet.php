@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Viet {
 
+	const BUOC = 'hpb_tl_buoc';
+
 	/**
 	 * Làm trọn 1 việc viết bài.
 	 *
@@ -22,15 +24,21 @@ class Viet {
 		if ( ! $v || 'viet' !== $v['loai'] ) {
 			return new \WP_Error( 'hpb_tl_khong_co_viec', 'Không tìm thấy việc cần viết.' );
 		}
+		if ( ! in_array( $v['tt'], array( 'cho', 'loi' ), true ) ) {
+			return new \WP_Error( 'hpb_tl_khong_co_viec', 'Bài này đã viết rồi.' );
+		}
+		self::buoc( 1 );
 		Viec::dat( $viec_id, array( 'tt' => 'dang_lam' ) );
 		$bai = self::soan( $v );
 		if ( is_wp_error( $bai ) ) {
 			return self::hong( $v, $bai );
 		}
+		self::buoc( 2 );
 		$cham = ChamDiem::cham( self::de_cham( $bai, $v ) );
 
 		// Chưa đạt thì tự sửa 1 lượt theo đúng các lỗi đã chấm. Bản sửa kém hơn thì giữ bản đầu.
 		if ( ! $cham['dat'] ) {
+			self::buoc( 3 );
 			$sua = self::sua( $bai, $v, $cham );
 			if ( ! is_wp_error( $sua ) ) {
 				$cham2 = ChamDiem::cham( self::de_cham( $sua, $v ) );
@@ -40,7 +48,30 @@ class Viet {
 				}
 			}
 		}
+		self::buoc( 4 );
 		return self::luu_bai( $bai, $v, CaiDat::lay( 'che_do' ) );
+	}
+
+	/** Ghi lại đang ở bước nào (1 viết, 2 chấm, 3 sửa, 4 ảnh và SEO) để màn hình hiện đúng tiến độ. */
+	private static function buoc( $so ) {
+		update_option( self::BUOC, $so, false );
+	}
+
+	/**
+	 * Chấm lại bài nháp sau khi chủ web sửa tay.
+	 */
+	public static function cham_lai( $viec_id ) {
+		$v = Viec::doc( $viec_id );
+		$p = $v ? get_post( $v['bai'] ) : null;
+		if ( ! $p ) {
+			return;
+		}
+		$seo          = wp_parse_args( (array) get_post_meta( $p->ID, '_aicw_seo', true ), array( 'focus_keyword' => '', 'meta_description' => '' ) );
+		$de           = self::de_cham( array( 'title' => $p->post_title, 'content' => $p->post_content, 'seo' => $seo ), $v );
+		$de['co_anh'] = $de['co_anh'] || has_post_thumbnail( $p );
+		$cham         = ChamDiem::cham( $de );
+		Viec::dat( $viec_id, array( 'diem' => $cham['diem'], 'kiem' => $cham ) );
+		wp_update_post( wp_slash( array( 'ID' => $viec_id, 'post_title' => $p->post_title ) ) );
 	}
 
 	private static function hong( $v, \WP_Error $loi ) {

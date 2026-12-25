@@ -97,6 +97,11 @@ class Nhip {
 		}
 	}
 
+	/** Bài viết theo yêu cầu cũng tính vào lịch, để không viết dồn trong ngày. */
+	public static function da_viet() {
+		self::moc( 'viet', true );
+	}
+
 	public static function chay() {
 		if ( ! CaiDat::lay( 'bat' ) ) {
 			return;

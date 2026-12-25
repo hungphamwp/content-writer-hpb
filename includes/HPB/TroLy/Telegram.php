@@ -42,13 +42,13 @@ class Telegram {
 			return $kq;
 		}
 		$ma = strtoupper( wp_generate_password( 8, false ) );
-		CaiDat::luu( array( 'tg_token' => $token, 'tg_bi_mat' => $bi_mat, 'tg_ma' => $ma, 'tg_chat' => '' ) );
+		CaiDat::luu( array( 'tg_token' => $token, 'tg_bi_mat' => $bi_mat, 'tg_ma' => $ma, 'tg_chat' => '', 'tg_bot' => $bot['username'] ) );
 		return array( 'bot' => $bot['username'], 'ma' => $ma );
 	}
 
 	public static function ngat() {
 		self::goi( 'deleteWebhook' );
-		CaiDat::luu( array( 'tg_token' => '', 'tg_bi_mat' => '', 'tg_ma' => '', 'tg_chat' => '' ) );
+		CaiDat::luu( array( 'tg_token' => '', 'tg_bi_mat' => '', 'tg_ma' => '', 'tg_chat' => '', 'tg_bot' => '' ) );
 	}
 
 	public static function gui( $chu, array $nut = array() ) {

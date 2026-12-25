@@ -3,7 +3,7 @@
  * Plugin Name:       Content Writer HPB
  * Plugin URI:        https://github.com/hungphamwp/content-writer-hpb
  * Description:       Công cụ viết bài tự động bằng AI (ChatGPT, Gemini) do HPB Media tuỳ biến — tạo nội dung chuẩn SEO, tự đăng bài theo lịch.
- * Version:           3.0.0
+ * Version:           3.1.0
  * Requires at least: 5.3
  * Requires PHP:      7.4
  * Tested up to:      7.2
@@ -63,7 +63,7 @@ require_once __DIR__ . '/vendor/autoload.php';
  * @return Plugin The plugin instance.
  */
 function ai_content_writer() {
-	return Plugin::create( __FILE__, '3.0.0' );
+	return Plugin::create( __FILE__, '3.1.0' );
 }
 
 // Initialize the plugin.

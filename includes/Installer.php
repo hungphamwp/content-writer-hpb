@@ -102,6 +102,8 @@ class Installer {
 		add_option( 'aicw_version', ai_content_writer()->get_version() );
 		add_option( 'aicw_installed', wp_date( 'U' ) );
 		flush_rewrite_rules();
+		// Lần đầu bật plugin: đưa thẳng tới màn thiết lập.
+		set_transient( 'hpb_tl_vua_bat', 1, 60 );
 	}
 
 	/**

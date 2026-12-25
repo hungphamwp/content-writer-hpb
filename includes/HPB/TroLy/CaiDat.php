@@ -33,6 +33,7 @@ class CaiDat {
 			'email'       => '',
 			'tg_token'    => '',
 			'tg_chat'     => '',
+			'tg_bot'      => '',
 			'tg_ma'       => '',
 			'tg_bi_mat'   => '',
 			'gsc_json'    => '',
