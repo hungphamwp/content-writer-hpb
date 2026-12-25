@@ -26,8 +26,8 @@ class Admin {
 		add_action( 'admin_menu', array( $this, 'settings_menu' ) );
 		add_action( 'admin_menu', array( $this, 'help_menu' ) );
 		add_filter( 'set-screen-option', array( $this, 'screen_option' ), 10, 3 );
-		add_action( 'load-ai-content-writer_page_aicw-campaigns', array( $this, 'handle_campaigns_table_actions' ) );
-		add_action( 'load-ai-content-writer_page_aicw-logs', array( $this, 'handle_logs_table_actions' ) );
+		add_action( 'load-content-writer-hpb_page_aicw-campaigns', array( $this, 'handle_campaigns_table_actions' ) );
+		add_action( 'load-content-writer-hpb_page_aicw-logs', array( $this, 'handle_logs_table_actions' ) );
 		add_action( 'in_admin_header', array( __CLASS__, 'in_admin_header' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_scripts' ) );
 	}
@@ -194,7 +194,7 @@ class Admin {
 	 */
 	public static function load_pages() {
 		$screen = get_current_screen();
-		if ( 'ai-content-writer_page_aicw-campaigns' === $screen->id ) {
+		if ( 'content-writer-hpb_page_aicw-campaigns' === $screen->id ) {
 			add_screen_option(
 				'per_page',
 				array(
@@ -205,7 +205,7 @@ class Admin {
 			);
 		}
 
-		if ( 'ai-content-writer_page_aicw-logs' === $screen->id ) {
+		if ( 'content-writer-hpb_page_aicw-logs' === $screen->id ) {
 			add_screen_option(
 				'per_page',
 				array(
@@ -425,12 +425,13 @@ class Admin {
 	public static function get_screen_ids() {
 		return array(
 			'toplevel_page_ai-content-writer',
-			'ai-content-writer_page_aicw-campaigns',
-			'ai-content-writer_page_aicw-logs',
-			'ai-content-writer_page_aicw-settings',
-			'ai-content-writer_page_aicw-help',
-			'ai-content-writer_page_aicw-generate-content',
-			'ai-content-writer_page_aicw-seo-plan',
+			'content-writer-hpb_page_aicw-campaigns',
+			'content-writer-hpb_page_aicw-logs',
+			'content-writer-hpb_page_aicw-settings',
+			'content-writer-hpb_page_aicw-help',
+			'content-writer-hpb_page_aicw-generate-content',
+			'content-writer-hpb_page_aicw-seo-plan',
+			'content-writer-hpb_page_aicw-tro-ly',
 		);
 	}
 

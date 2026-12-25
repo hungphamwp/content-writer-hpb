@@ -1,19 +1,49 @@
 # Content Writer HPB
 
-Plugin WordPress viết bài tự động bằng AI (ChatGPT hoặc Google Gemini), giao diện tiếng Việt. Nhập chủ đề, plugin lập kế hoạch từ khoá, viết bài theo lịch, chèn liên kết nội bộ, chọn ảnh rồi lưu nháp hoặc đăng.
+Plugin WordPress tiếng Việt có trợ lý nội dung tự chạy: tự tìm chủ đề, viết, chấm điểm, sửa lỗi, đăng, đếm khách liên hệ từ từng bài, làm mới bài cũ và gửi báo cáo mỗi tuần.
 
-![Màn hình Kế hoạch SEO](hinh/ke-hoach-seo.png)
+![Màn hình Trợ lý](hinh/tro-ly.png)
 
-## Tính năng
+## Khác gì so với nối AI vào web qua MCP
 
-- **Kế hoạch SEO**: từ 1 chủ đề, AI đề xuất từ khoá, gom cụm bài trụ và bài vệ tinh, xếp lịch 4 đến 12 tuần. Xuất được CSV mở bằng Excel.
-- **Chiến dịch**: viết lần lượt theo lịch, từ từ khoá hoặc nguồn RSS. Chọn lưu nháp để duyệt hoặc đăng ngay.
-- **Tạo nội dung**: viết nhanh 1 bài, dùng được trong cả trình soạn thảo khối và trình soạn thảo cổ điển.
-- **Liên kết nội bộ**: tự dẫn về sản phẩm và bài viết có sẵn, gỡ link ra ngoài do AI tự thêm.
-- **Ảnh**: ưu tiên ảnh trong thư viện của web, thiếu thì lấy từ Pexels, Unsplash hoặc Pixabay.
+Nối MCP thông thường thì AI chỉ làm khi bạn ngồi ra lệnh, và không biết bài nào có khách. Plugin này chạy ngay trên web nên làm được cả khi bạn không mở máy, và vẫn có sẵn cổng MCP cho người thích ra lệnh bằng Claude.
+
+| | Chỉ nối MCP | Content Writer HPB 3 |
+|---|---|---|
+| Tự chạy theo lịch | Không | Có, 1 đến 7 bài mỗi tuần |
+| Kiểm bài trước khi đăng | Tuỳ câu lệnh | Chấm 9 tiêu chí, tự sửa rồi chấm lại |
+| Giá, số điện thoại, phần trăm AI bịa | Dễ lọt | Đối chiếu với hồ sơ doanh nghiệp, số lạ thì giữ bài lại |
+| Biết bài nào có khách | Không | Đếm lượt bấm gọi, Zalo, Messenger, email, gửi form theo từng bài |
+| Duyệt bài | Trong khung chat | Trong WordPress hoặc bấm nút trên Telegram |
+| Sửa hỏng | Tự tìm bản cũ | Bấm Hoàn tác |
+
+## Trợ lý làm gì
+
+1. **Tìm chủ đề** từ hồ sơ doanh nghiệp và từ khoá thật trong Google Search Console (nếu nối), bỏ chủ đề trùng bài cũ.
+2. **Viết và chấm điểm**. Bài chưa đạt được sửa và chấm lại. Bài có số liệu lạ không bao giờ được tự đăng.
+3. **Đăng** sau khi bạn duyệt, hoặc tự đăng khi đạt điểm. Bạn chọn 1 trong 2.
+4. **Đo kết quả**: lượt đọc, khách liên hệ, lượt đến từ ChatGPT, Gemini và AI khác.
+5. **Làm mới bài cũ** mỗi tuần 1 bài: chỉ thêm phần còn thiếu, không viết đè, rồi so số liệu trước và sau.
+6. **Báo cáo** sáng thứ hai qua Telegram và email.
+
+![Màn hình Kết quả, số liệu minh hoạ](hinh/ket-qua.png)
+
+## Viết bằng Claude, không cần khoá API
+
+Vào **Trợ lý → Kết nối → Tạo khoá kết nối**, chép lệnh và chạy trong Claude Code. Sau đó nhắn "viết 3 bài cho tuần này". Claude viết bằng gói bạn đang dùng, plugin chấm điểm và trả lỗi để Claude sửa. Khoá có 3 mức quyền: chỉ xem, lưu nháp, được đăng.
+
+![Màn hình Kết nối](hinh/ket-noi.png)
+
+Cổng này dùng khoá gửi trong tiêu đề `Authorization`, hợp với Claude Code, Cursor và ứng dụng cho nhập tiêu đề tuỳ ý. Ứng dụng chỉ hỗ trợ đăng nhập OAuth thì chưa nối được. Từ WordPress 6.9, các công cụ cũng được khai báo qua Abilities API.
+
+## Công cụ khác
+
+- **Kế hoạch SEO**: từ 1 chủ đề, AI đề xuất từ khoá, gom cụm bài trụ và bài vệ tinh, xếp lịch 4 đến 12 tuần, xuất CSV.
+- **Chiến dịch**: viết theo lịch từ từ khoá hoặc nguồn RSS.
+- **Tạo nội dung**: viết nhanh 1 bài trong trình soạn thảo khối hoặc cổ điển.
+- **Liên kết nội bộ**: tự dẫn về sản phẩm và bài có sẵn, gỡ link ra ngoài do AI tự thêm.
+- **Ảnh**: ưu tiên thư viện của web, thiếu thì lấy từ Pexels, Unsplash hoặc Pixabay.
 - **SEO**: ghi tiêu đề, mô tả, từ khoá chính vào Rank Math, Yoast SEO, All in One SEO hoặc SEOPress.
-
-![Màn hình Tổng quan](hinh/tong-quan.png)
 
 ## Cài đặt
 
@@ -21,16 +51,26 @@ Cần WordPress 5.3 và PHP 7.4 trở lên.
 
 1. Tải `content-writer-hpb.zip` ở trang [Releases](https://github.com/hungphamwp/content-writer-hpb/releases/latest).
 2. Trong WordPress vào **Plugin → Cài mới → Tải plugin lên**, chọn file zip rồi kích hoạt.
-3. Vào **Content Writer HPB → Cài đặt → Cài đặt API**, dán khoá API của bạn. Lấy khoá Gemini tại [Google AI Studio](https://aistudio.google.com/apikey) hoặc khoá OpenAI tại [OpenAI Platform](https://platform.openai.com/api-keys).
-4. Vào **Kế hoạch SEO**, nhập chủ đề và bấm **Phân tích & lập kế hoạch**.
+3. Vào **Content Writer HPB → Trợ lý** và làm 3 bước: nối AI, điền hồ sơ doanh nghiệp (có nút để AI tự đọc web và điền nháp), chọn nhịp làm việc.
+
+Khoá API lấy tại [Google AI Studio](https://aistudio.google.com/apikey) hoặc [OpenAI Platform](https://platform.openai.com/api-keys).
 
 ## Lưu ý
 
 - Tắt plugin gốc AI Content Writer trước khi bật bản này, vì 2 plugin dùng chung tên lớp và không chạy cùng lúc được.
 - Phí gọi AI do nhà cung cấp API tính theo tài khoản của bạn. Tiêu đề, từ khoá, tên và link các trang của web được gửi tới nhà cung cấp đó để viết bài.
 - Nên để chế độ lưu nháp và đọc lại bài trước khi đăng. AI có thể viết sai số liệu.
+- Không nên tăng số bài chỉ để có nhiều bài. Google hạ hạng web đăng hàng loạt nội dung ít giá trị.
 - Độ khó và nhu cầu của từ khoá là ước lượng của AI, không phải số đo.
 - Lịch viết chạy bằng WP-Cron. Web ít người vào nên đặt cron thật trên máy chủ gọi `wp-cron.php`.
+
+## Dữ liệu và riêng tư
+
+- Bộ đếm chỉ chạy sau khi thiết lập Trợ lý hoặc nối MCP. Nó lưu tổng số theo bài và ngày ngay trên web của bạn, không dùng cookie, không lưu IP. Trình duyệt của khách nhớ tạm bài vừa đọc trong phiên để biết bài nào dẫn tới lượt liên hệ. Tắt được trong **Trợ lý → Cài đặt**.
+- Hồ sơ doanh nghiệp và nội dung bài được gửi tới bên AI bạn chọn (Google hoặc OpenAI).
+- Telegram, Google Search Console và IndexNow chỉ được gọi khi bạn tự nối hoặc bật. HPB Media không nhận dữ liệu nào từ web của bạn.
+- Khoá Telegram và Search Console được mã hoá bằng khoá bảo mật của WordPress. Khoá MCP chỉ lưu bản băm.
+- Gỡ plugin thì khoá và cài đặt Trợ lý bị xoá, bài viết được giữ lại.
 
 ## Tuỳ chỉnh bằng filter
 
@@ -48,6 +88,7 @@ Phát hành theo **GPL v2 or later**, xem [LICENSE](LICENSE).
 
 Bản này tuỳ biến từ [AI Content Writer](https://wordpress.org/plugins/ai-content-writer/) 2.4.9 của **BeautifulPlugins** (GPL v2 or later). Đây là bản sửa độc lập, không phải bản chính thức và không do BeautifulPlugins hỗ trợ. HPB Media sửa đổi trong năm 2026:
 
+- Thêm Trợ lý nội dung tự chạy và cổng MCP (thư mục `includes/HPB/TroLy/`).
 - Thêm Kế hoạch SEO, liên kết nội bộ, chọn ảnh từ thư viện (thư mục `includes/HPB/`).
 - Chiến dịch bài viết dùng AI viết bài gốc thay cho lấy nội dung từ Bing.
 - Việt hoá giao diện, đổi tên và bỏ các mục quảng cáo.

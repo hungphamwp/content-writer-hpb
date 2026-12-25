@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 $aicw_current_page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only navigation state.
 
 $aicw_nav_items = array(
+	'aicw-tro-ly'       => 'Trợ lý',
 	'ai-content-writer' => __( 'Dashboard', 'ai-content-writer' ),
 	'aicw-campaigns'    => __( 'Campaigns', 'ai-content-writer' ),
 	'aicw-seo-plan'     => 'Kế hoạch SEO',

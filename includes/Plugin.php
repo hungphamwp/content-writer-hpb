@@ -124,6 +124,7 @@ class Plugin {
 	 * @return void
 	 */
 	public function deactivate() {
+		wp_clear_scheduled_hook( HPB\TroLy\Nhip::HOOK );
 		flush_rewrite_rules();
 	}
 
@@ -215,6 +216,8 @@ class Plugin {
 		new Frontend();
 		new HPB\InternalLinks(); // HPB: liên kết nội bộ sản phẩm/bài viết.
 		new HPB\Images(); // HPB: ảnh minh hoạ + ảnh đại diện lấy từ thư viện ảnh của site.
+
+		new HPB\TroLy\KhoiDong(); // HPB: trợ lý nội dung tự chạy, đo lường, Telegram, MCP.
 
 		// Load admin classes.
 		if ( is_admin() ) {
