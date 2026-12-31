@@ -68,7 +68,25 @@ class Gemini extends AbstractProvider {
 	 * @return string
 	 */
 	protected function get_fallback_model(): string {
-		return 'models/gemini-2.5-flash';
+		$co = self::chon_model( array_keys( (array) get_option( 'aicw_gemini_models', array() ) ) );
+		return $co ? $co[0] : 'models/gemini-flash-latest';
+	}
+
+	/**
+	 * HPB: xếp model theo thứ tự nên dùng, Flash mới nhất trước, rồi Flash-Lite. Bản Pro không có mức miễn phí nên không tự chọn.
+	 *
+	 * @param string[] $ten Tên model khoá này dùng được.
+	 * @return string[]
+	 */
+	public static function chon_model( array $ten ): array {
+		$ten = array_filter( $ten, static function ( $t ) {
+			return preg_match( '#^models/gemini-\d+(\.\d+)?-flash(-lite)?$#', (string) $t );
+		} );
+		usort( $ten, static function ( $a, $b ) {
+			$nhe = (int) ( false !== strpos( $a, '-lite' ) ) - (int) ( false !== strpos( $b, '-lite' ) );
+			return $nhe ? $nhe : version_compare( preg_replace( '/[^\d.]/', '', $b ), preg_replace( '/[^\d.]/', '', $a ) );
+		} );
+		return $ten;
 	}
 
 	/**
@@ -114,27 +132,14 @@ class Gemini extends AbstractProvider {
 		}
 
 		$models         = array();
-		$allowed_models = array(
-			'models/gemini-3.6-flash',
-			'models/gemini-3.5-flash',
-			'models/gemini-3.5-flash-lite',
-			'models/gemini-3.1-flash-lite',
-			'models/gemini-2.5-flash',
-			'models/gemini-2.5-pro',
-			'models/gemini-2.5-flash-lite',
-			'models/gemini-2.0-flash',
-			'models/gemini-2.0-flash-lite',
-			'models/gemini-flash-latest',
-			'models/gemini-flash-lite-latest',
-			'models/gemini-pro-latest',
-		);
 
 		foreach ( $response['models'] as $model ) {
 			if ( ! isset( $model['name'] ) ) {
 				continue;
 			}
 
-			if ( ! in_array( $model['name'], $allowed_models, true ) ) {
+			// HPB: nhận theo mẫu tên để bản Gemini mới ra là dùng được ngay, không phải sửa plugin.
+			if ( ! preg_match( '#^models/gemini-(\d+(\.\d+)?-(flash|flash-lite|pro)|(flash|flash-lite|pro)-latest)$#', $model['name'] ) ) {
 				continue;
 			}
 
@@ -199,10 +204,23 @@ class Gemini extends AbstractProvider {
 		}
 
 		$timeout  = ! empty( $args['timeout'] ) ? absint( $args['timeout'] ) : 300;
-		$response = $this->post_request( $model . ':generateContent', $data, $timeout );
-
-		if ( isset( $response['candidates'][0]['content']['parts'][0]['text'] ) ) {
-			return (string) $response['candidates'][0]['content']['parts'][0]['text'];
+		// HPB: model hết hạn mức, quá tải hoặc đã bị Google ngừng thì tự đổi sang model khác, người dùng không phải làm gì.
+		$khac = array_diff( self::chon_model( array_keys( (array) get_option( 'aicw_gemini_models', array() ) ) ), array( $model ) );
+		$lite = array_values( preg_grep( '/-lite$/', $khac ) );
+		$thu  = array_unique( array_merge( array( $model ), array_slice( $khac, 0, 1 ), array_slice( $lite, 0, 1 ), array( 'models/gemini-flash-latest' ) ) );
+		foreach ( $thu as $ten ) {
+			$response = $this->post_request( $ten . ':generateContent', $data, $timeout );
+			$chu      = '';
+			foreach ( $response['candidates'][0]['content']['parts'] ?? array() as $phan ) {
+				$chu .= empty( $phan['thought'] ) ? (string) ( $phan['text'] ?? '' ) : '';
+			}
+			if ( '' !== $chu ) {
+				return $chu;
+			}
+			$ma = is_array( $response['error'] ?? null ) ? (int) ( $response['error']['code'] ?? 0 ) : 0;
+			if ( ! in_array( $ma, array( 404, 429, 500, 503 ), true ) ) {
+				break;
+			}
 		}
 
 		return new \WP_Error( 'aicw_gemini_generate_error', $this->get_response_error( $response ) );

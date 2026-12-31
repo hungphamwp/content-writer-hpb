@@ -23,6 +23,7 @@ class CaiDat {
 			'bai_tuan'    => 3,
 			'gio'         => 8,
 			'che_do'      => 'duyet',
+			'o_dang'      => '',
 			'diem_dat'    => 80,
 			'lam_moi'     => 1,
 			'tran_ai'     => 20,

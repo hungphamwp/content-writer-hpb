@@ -2,15 +2,27 @@
 
 Plugin WordPress tiếng Việt có trợ lý nội dung tự chạy: tự tìm chủ đề, viết, chấm điểm, sửa lỗi, đăng, đếm khách liên hệ từ từng bài, làm mới bài cũ và gửi báo cáo mỗi tuần.
 
-![Màn hình chính](hinh/tro-ly.png)
+![Màn hình chính, chỉ 1 ô](hinh/tro-ly.png)
 
-## Dùng trong 3 bước
+## Gõ 1 câu, có bài trên web
 
-1. **Nối AI**: bấm nút mở trang của Google, tạo khoá, dán vào. Plugin tự kiểm và chuyển bước.
-2. **Giới thiệu**: AI tự đọc web và điền sẵn bạn bán gì, giá bao nhiêu. Bạn chỉ sửa chỗ chưa đúng.
-3. **Bài đầu tiên**: chọn 1 chủ đề AI gợi ý, xem bài được viết từng bước, đọc rồi bấm Đăng.
+Mở plugin là thấy đúng 1 ô. Gõ điều bạn muốn rồi bấm **Làm giúp tôi**:
 
-Sau đó mỗi lần cần bài chỉ việc gõ chủ đề vào ô "Hôm nay viết về gì?". Bài viết xong mở ngay tại chỗ: bấm vào chữ để sửa, đổi ảnh, hoặc bấm "Ngắn gọn hơn", "Thêm ví dụ thực tế" để AI viết lại.
+| Bạn đưa vào | Plugin làm |
+|---|---|
+| "tôi muốn nhiều khách biết đến dịch vụ của mình" | Tự chọn chủ đề, viết 3 bài |
+| Link 1 trang dịch vụ hoặc sản phẩm trên web của bạn | Viết bài giúp khách chọn mua và dẫn về đúng trang đó, lấy ảnh của trang |
+| Link 1 bài ở web khác, video YouTube, TikTok | Viết bài mới cùng chủ đề theo góc nhìn của bạn, không chép câu chữ |
+| Ghi chú viết vội | Viết thành 1 bài hoàn chỉnh |
+| "mỗi tuần 2 bài trả lời câu khách hay hỏi" | Viết bài đầu ngay, rồi tự bật lịch đều mỗi tuần |
+
+![Kết quả sau khi dán 1 link](hinh/lam-het.png)
+
+Từ đó máy tự đọc web để biết bạn bán gì, viết, chấm điểm, sửa lỗi, tìm ảnh, điền SEO, dẫn link rồi đăng. Đóng trang máy vẫn làm tiếp. Muốn xem trước thì chọn **Để tôi xem trước**.
+
+Lần đầu cần nối AI 1 lần: lấy khoá ở trang của Google rồi dán vào, máy làm tiếp ngay yêu cầu vừa gõ. Web đã dùng plugin Trợ lý AI của HPB thì bấm 1 nút là dùng chung khoá.
+
+Đã nối Telegram thì nhắn thẳng yêu cầu hoặc link cho bot cũng được.
 
 ![Đọc và sửa bài tại chỗ](hinh/doc-bai.png)
 
@@ -30,7 +42,7 @@ Nối MCP thông thường thì AI chỉ làm khi bạn ngồi ra lệnh, và kh
 ## Trợ lý làm gì
 
 1. **Tìm chủ đề** từ hồ sơ doanh nghiệp và từ khoá thật trong Google Search Console (nếu nối), bỏ chủ đề trùng bài cũ.
-2. **Viết và chấm điểm**. Bài chưa đạt được sửa và chấm lại. Bài có số liệu lạ không bao giờ được tự đăng.
+2. **Viết và chấm điểm**. Bài chưa đạt được sửa và chấm lại. Câu có giá, phần trăm hay số điện thoại không rõ nguồn bị bỏ khỏi bài. Bài vẫn còn số lạ thì giữ lại chờ bạn xem.
 3. **Đăng** sau khi bạn duyệt, hoặc tự đăng khi đạt điểm. Bạn chọn 1 trong 2.
 4. **Đo kết quả**: lượt đọc, khách liên hệ, lượt đến từ ChatGPT, Gemini và AI khác.
 5. **Làm mới bài cũ** mỗi tuần 1 bài: chỉ thêm phần còn thiếu, không viết đè, rồi so số liệu trước và sau.
@@ -54,7 +66,7 @@ Nằm trong nút **Nâng cao** ở đầu trang.
 - **Chiến dịch**: viết theo lịch từ từ khoá hoặc nguồn RSS.
 - **Tạo nội dung**: viết nhanh 1 bài trong trình soạn thảo khối hoặc cổ điển.
 - **Liên kết nội bộ**: tự dẫn về sản phẩm và bài có sẵn, gỡ link ra ngoài do AI tự thêm.
-- **Ảnh**: ưu tiên thư viện của web, thiếu thì lấy từ Pexels, Unsplash hoặc Pixabay.
+- **Ảnh**: ưu tiên thư viện của web, thiếu thì lấy ảnh chụp giấy phép CC0 qua Openverse, không cần khoá. Có khoá Pexels, Unsplash hoặc Pixabay thì dùng kho đó.
 - **SEO**: ghi tiêu đề, mô tả, từ khoá chính vào Rank Math, Yoast SEO, All in One SEO hoặc SEOPress.
 
 ## Cài đặt
@@ -63,7 +75,7 @@ Cần WordPress 5.3 và PHP 7.4 trở lên.
 
 1. Tải `content-writer-hpb.zip` ở trang [Releases](https://github.com/hungphamwp/content-writer-hpb/releases/latest).
 2. Trong WordPress vào **Plugin → Cài mới → Tải plugin lên**, chọn file zip rồi kích hoạt.
-3. Plugin tự mở màn thiết lập, làm theo 3 bước ở trên.
+3. Plugin tự mở ô yêu cầu, gõ điều bạn muốn là chạy.
 
 Khoá API lấy tại [Google AI Studio](https://aistudio.google.com/apikey) hoặc [OpenAI Platform](https://platform.openai.com/api-keys).
 
@@ -71,7 +83,7 @@ Khoá API lấy tại [Google AI Studio](https://aistudio.google.com/apikey) ho�
 
 - Tắt plugin gốc AI Content Writer trước khi bật bản này, vì 2 plugin dùng chung tên lớp và không chạy cùng lúc được.
 - Phí gọi AI do nhà cung cấp API tính theo tài khoản của bạn. Tiêu đề, từ khoá, tên và link các trang của web được gửi tới nhà cung cấp đó để viết bài.
-- Nên để chế độ lưu nháp và đọc lại bài trước khi đăng. AI có thể viết sai số liệu.
+- Web mới cài mặc định đăng luôn. AI có thể viết sai, nên đọc lại bài sau khi đăng, hoặc chọn "Để tôi xem trước". Bài đã đăng gỡ xuống được bằng 1 nút.
 - Không nên tăng số bài chỉ để có nhiều bài. Google hạ hạng web đăng hàng loạt nội dung ít giá trị.
 - Độ khó và nhu cầu của từ khoá là ước lượng của AI, không phải số đo.
 - Lịch viết chạy bằng WP-Cron. Web ít người vào nên đặt cron thật trên máy chủ gọi `wp-cron.php`.
@@ -80,6 +92,7 @@ Khoá API lấy tại [Google AI Studio](https://aistudio.google.com/apikey) ho�
 
 - Bộ đếm chỉ chạy sau khi thiết lập Trợ lý hoặc nối MCP. Nó lưu tổng số theo bài và ngày ngay trên web của bạn, không dùng cookie, không lưu IP. Trình duyệt của khách nhớ tạm bài vừa đọc trong phiên để biết bài nào dẫn tới lượt liên hệ. Tắt được trong **Cài đặt → Tuỳ chọn thêm**.
 - Hồ sơ doanh nghiệp và nội dung bài được gửi tới bên AI bạn chọn (Google hoặc OpenAI).
+- Link bạn dán được máy chủ web mở để đọc, nội dung đọc được gửi tới bên AI. Từ khoá tìm ảnh (tiếng Anh) được gửi tới Openverse.
 - Telegram, Google Search Console và IndexNow chỉ được gọi khi bạn tự nối hoặc bật. HPB Media không nhận dữ liệu nào từ web của bạn.
 - Khoá Telegram và Search Console được mã hoá bằng khoá bảo mật của WordPress. Khoá MCP chỉ lưu bản băm.
 - Gỡ plugin thì khoá và cài đặt Trợ lý bị xoá, bài viết được giữ lại.

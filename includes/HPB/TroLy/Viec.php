@@ -64,7 +64,7 @@ class Viec {
 			return null;
 		}
 		$ra = array( 'id' => $p->ID, 'tieu_de' => $p->post_title );
-		foreach ( array( 'tt', 'loai', 'tu_khoa', 'ly_do', 'bai', 'diem', 'kiem', 'de_xuat', 'loi', 'thu', 'truoc', 'xong_luc' ) as $k ) {
+		foreach ( array( 'tt', 'loai', 'tu_khoa', 'ly_do', 'bai', 'diem', 'kiem', 'de_xuat', 'loi', 'thu', 'truoc', 'xong_luc', 'nguon', 'anh', 'anh_san', 'che_do', 'dich' ) as $k ) {
 			$ra[ $k ] = get_post_meta( $p->ID, '_' . $k, true );
 		}
 		return $ra;

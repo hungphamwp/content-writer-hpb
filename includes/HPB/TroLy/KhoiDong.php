@@ -17,6 +17,8 @@ class KhoiDong {
 		add_action( 'wp_abilities_api_categories_init', array( Mcp::class, 'nhom_abilities' ) );
 		add_action( 'wp_abilities_api_init', array( Mcp::class, 'abilities' ) );
 		new Nhip();
+		new YeuCau();
+		add_action( Anh::BU, array( Anh::class, 'bu' ), 10, 2 );
 		new SoLieu();
 		if ( is_admin() ) {
 			new Trang();

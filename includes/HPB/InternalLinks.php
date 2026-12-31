@@ -32,13 +32,26 @@ class InternalLinks {
 	}
 
 	/**
-	 * Post type dùng làm trang đích. Mặc định WooCommerce product, có thể đổi bằng filter.
+	 * Post type dùng làm trang đích: sản phẩm WooCommerce, web không bán hàng thì là các trang dịch vụ. Đổi được bằng filter.
 	 *
 	 * @return string
 	 */
 	public static function tour_post_type() {
 		$type = apply_filters( 'hpb_cw_tour_post_type', 'product' );
-		return post_type_exists( $type ) ? $type : 'post';
+		return post_type_exists( $type ) ? $type : 'page';
+	}
+
+	/** Trang không nên dẫn khách tới: trang mẫu của WordPress, giỏ hàng, chính sách, trang chủ. */
+	private static function trang_phu() {
+		$ids = array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ), (int) get_option( 'wp_page_for_privacy_policy' ) );
+		foreach ( array( 'cart', 'checkout', 'myaccount', 'shop', 'terms' ) as $t ) {
+			$ids[] = (int) get_option( 'woocommerce_' . $t . '_page_id' );
+		}
+		foreach ( array( 'sample-page', 'trang-mau', 'hello-world', 'chao-moi-nguoi', 'chao-tat-ca-moi-nguoi' ) as $s ) {
+			$p     = get_page_by_path( $s, OBJECT, array( 'page', 'post' ) );
+			$ids[] = $p ? $p->ID : 0;
+		}
+		return array_values( array_filter( $ids ) );
 	}
 
 	/**
@@ -50,7 +63,7 @@ class InternalLinks {
 	public static function get_tours( $topic = '' ) {
 		$type  = self::tour_post_type();
 		$items = array();
-		$seen  = array();
+		$seen  = array_fill_keys( self::trang_phu(), true );
 
 		// Tách chủ đề thành các từ có nghĩa (>= 3 ký tự) để tìm trang liên quan.
 		$words = array_filter(
@@ -120,7 +133,7 @@ class InternalLinks {
 				'posts_per_page' => self::MAX_POSTS,
 				'orderby'        => 'date',
 				'order'          => 'DESC',
-				'exclude'        => $exclude_id ? array( $exclude_id ) : array(),
+				'exclude'        => array_merge( self::trang_phu(), $exclude_id ? array( $exclude_id ) : array() ),
 				'fields'         => 'ids',
 			)
 		);

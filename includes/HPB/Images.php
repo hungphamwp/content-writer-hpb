@@ -168,6 +168,7 @@ class Images {
 			JOIN {$wpdb->postmeta} f ON f.post_id = p.ID AND f.meta_key = '_wp_attached_file'
 			LEFT JOIN {$wpdb->postmeta} a ON a.post_id = p.ID AND a.meta_key = '_wp_attachment_image_alt'
 			WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE 'image/%'
+			AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} g WHERE g.post_id = p.ID AND g.meta_key = '_hpb_tl_anh_goc' )
 			AND ( " . implode( ' OR ', $where ) . ' ) ORDER BY p.post_date DESC LIMIT %d';
 		$ids    = $wpdb->get_col( $wpdb->prepare( $sql, $args ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		if ( ! $ids ) {

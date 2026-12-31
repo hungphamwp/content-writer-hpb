@@ -117,7 +117,7 @@ class Telegram {
 		$ma  = (string) CaiDat::lay( 'tg_ma' );
 		if ( '' !== $ma && preg_match( '/^(?:\/start\s+)?([A-Za-z0-9]{8})$/', $chu, $x ) && hash_equals( $ma, $x[1] ) ) {
 			CaiDat::luu( array( 'tg_chat' => (string) $m['chat']['id'], 'tg_ma' => '' ) );
-			self::gui( "Đã nối với " . home_url( '/' ) . ".\n\nLệnh dùng được:\n/baocao xem số liệu 7 ngày\n/viet <chủ đề> thêm bài vào đầu hàng đợi\n/hangdoi xem bài sắp viết\n/dung tạm dừng trợ lý\n/chay chạy lại" );
+			self::gui( "Đã nối với " . home_url( '/' ) . ".\n\nLệnh dùng được:\n/baocao xem số liệu 7 ngày\nGõ điều bạn muốn hoặc dán 1 link, máy tự làm hết\n/hangdoi xem bài sắp viết\n/dung tạm dừng trợ lý\n/chay chạy lại" );
 			return $ok;
 		}
 		if ( (string) $m['chat']['id'] === (string) CaiDat::lay( 'tg_chat' ) ) {
@@ -158,12 +158,7 @@ class Telegram {
 				if ( ! $them ) {
 					return 'Gõ thêm chủ đề, ví dụ: /viet cách chọn sữa rửa mặt cho da dầu';
 				}
-				$id = Viec::them( array( 'tieu_de' => mb_strtoupper( mb_substr( $them, 0, 1 ) ) . mb_substr( $them, 1 ), 'tu_khoa' => mb_substr( $them, 0, 60 ), 'ly_do' => 'Chủ web yêu cầu qua Telegram', 'uu_tien' => 0 ) );
-				if ( is_wp_error( $id ) ) {
-					return $id->get_error_message();
-				}
-				Nhip::chay_som( $id );
-				return 'Đang viết, xong sẽ gửi lại đây.';
+				return self::yeu_cau( $them );
 			case '/hangdoi':
 				$ra = array();
 				foreach ( Viec::ds( 'cho', 10 ) as $i => $v ) {
@@ -177,6 +172,14 @@ class Telegram {
 				Nhip::bat( true );
 				return 'Trợ lý đang chạy.';
 		}
-		return "Lệnh dùng được: /baocao, /viet <chủ đề>, /hangdoi, /dung, /chay";
+		if ( '/' !== substr( $chu, 0, 1 ) ) {
+			return self::yeu_cau( $chu );
+		}
+		return 'Gõ điều bạn muốn hoặc dán 1 link, máy tự làm hết. Lệnh khác: /baocao, /hangdoi, /dung, /chay';
+	}
+
+	private static function yeu_cau( $chu ) {
+		$r = YeuCau::nhan( $chu );
+		return is_wp_error( $r ) ? $r->get_error_message() : 'Đã nhận. Máy đang làm, xong sẽ gửi lại đây.';
 	}
 }

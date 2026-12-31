@@ -54,7 +54,7 @@ class ChamDiem {
 			$ra[]  = array( 'ten' => $m[0], 'dat' => $m[2] >= 1, 'goi_y' => $m[2] >= 1 ? '' : $m[3] );
 		}
 
-		$chan  = self::so_lieu_chua_kiem( $chu . ' ' . $b['tieu_de'] . ' ' . $b['mo_ta'] );
+		$chan  = self::so_lieu_chua_kiem( $chu . ' ' . $b['tieu_de'] . ' ' . $b['mo_ta'], isset( $b['nguon'] ) ? (string) $b['nguon'] : '' );
 		$trung = Viec::bai_trung( $b['tieu_de'], isset( $b['bai'] ) ? $b['bai'] : 0, isset( $b['viec'] ) ? $b['viec'] : 0 );
 		if ( $trung ) {
 			$chan[] = 'Tiêu đề gần giống bài đã có: "' . $trung . '"';
@@ -71,10 +71,13 @@ class ChamDiem {
 	/**
 	 * Tìm giá tiền, phần trăm, số điện thoại không có trong hồ sơ doanh nghiệp.
 	 *
+	 * @param string $chu  Chữ cần dò.
+	 * @param string $them Nguồn đáng tin thêm cho riêng bài này: lời chủ web, trang sản phẩm của web.
 	 * @return string[]
 	 */
-	public static function so_lieu_chua_kiem( $chu ) {
-		$nguon = self::gon( CaiDat::lay( 'ho_so' ) . ' ' . CaiDat::lay( 'loi_moi' ) );
+	public static function so_lieu_chua_kiem( $chu, $them = '' ) {
+		$tin   = CaiDat::lay( 'ho_so' ) . ' ' . CaiDat::lay( 'loi_moi' ) . ' ' . $them;
+		$nguon = self::gon( $tin );
 		$mau   = array(
 			'Giá tiền'      => '/(?<![\d.,])\d[\d.,]*\s*(?:triệu|nghìn|ngàn|tỷ|vnđ|vnd|đồng|usd|đ(?!\p{L})|k(?![\p{L}\d]))/iu',
 			'Phần trăm'     => '/(?<![\d.,])\d[\d.,]*\s*(?:%|phần trăm)/iu',
@@ -92,6 +95,9 @@ class ChamDiem {
 					}
 					continue;
 				}
+				if ( 'Giá tiền' === $ten && in_array( self::gia_tri( $x ), self::cac_gia( $tin, $m ), true ) ) {
+					continue;
+				}
 				if ( ! preg_match( '/(?<![\d.,])' . preg_quote( self::gon( $x ), '/' ) . '(?!\d)/u', $nguon ) ) {
 					$la[] = $x;
 				}
@@ -101,6 +107,52 @@ class ChamDiem {
 			}
 		}
 		return $ra;
+	}
+
+	/** 500k, 500.000đ và 500000 VND là cùng 1 giá. */
+	private static function gia_tri( $x ) {
+		preg_match( '/^(\d[\d.,]*)\s*(\p{L}*)/u', mb_strtolower( trim( $x ) ), $m );
+		$so  = rtrim( isset( $m[1] ) ? $m[1] : '', '.,' );
+		$nhan = array( 'tỷ' => 1e9, 'triệu' => 1e6, 'nghìn' => 1e3, 'ngàn' => 1e3, 'k' => 1e3 );
+		$don = isset( $m[2], $nhan[ $m[2] ] ) ? $nhan[ $m[2] ] : 1;
+		$so  = $don > 1 && preg_match( '/^\d+[.,]\d{1,2}$/', $so ) ? (float) str_replace( ',', '.', $so ) : (float) preg_replace( '/\D/', '', $so );
+		return (int) round( $so * $don );
+	}
+
+	private static function cac_gia( $tin, $mau ) {
+		preg_match_all( $mau, $tin, $a );
+		preg_match_all( '/price:\s*(\d+)/', $tin, $b );
+		return array_map( array( __CLASS__, 'gia_tri' ), array_merge( $a[0], $b[1] ) );
+	}
+
+	/**
+	 * Bỏ các câu có giá, phần trăm, số điện thoại AI tự thêm mà sửa 2 lần vẫn còn.
+	 */
+	public static function bo_so_la( $html, $them = '' ) {
+		$ra = preg_replace_callback(
+			'#<(p|li)\b([^>]*)>(.*?)</\1>#is',
+			static function ( $m ) use ( $them ) {
+				if ( ! self::so_lieu_chua_kiem( wp_strip_all_tags( $m[3] ), $them ) ) {
+					return $m[0];
+				}
+				$con = self::bo_cau( $m[3], $them );
+				return '' === trim( wp_strip_all_tags( $con ) ) ? '' : force_balance_tags( '<' . $m[1] . $m[2] . '>' . $con . '</' . $m[1] . '>' );
+			},
+			wpautop( $html )
+		);
+		return null === $ra ? $html : $ra;
+	}
+
+	public static function bo_cau( $chu, $them = '' ) {
+		return implode(
+			' ',
+			array_filter(
+				preg_split( '/(?<=[.!?…])\s+/u', $chu ),
+				static function ( $c ) use ( $them ) {
+					return ! self::so_lieu_chua_kiem( wp_strip_all_tags( $c ), $them );
+				}
+			)
+		);
 	}
 
 	private static function so_may( $chu ) {

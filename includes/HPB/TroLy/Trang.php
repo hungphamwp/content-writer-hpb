@@ -54,7 +54,7 @@ class Trang {
 		wp_enqueue_media();
 		wp_enqueue_style( 'hpb-tro-ly', AICW_ASSETS_URL . 'css/hpb-tro-ly.css', array( 'aicw-admin', 'dashicons' ), AICW_VERSION );
 		wp_enqueue_script( 'hpb-tro-ly', AICW_ASSETS_URL . 'js/hpb-tro-ly.js', array(), AICW_VERSION, true );
-		wp_localize_script( 'hpb-tro-ly', 'hpbTroLy', array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'hpb_tl' ) ) );
+		wp_localize_script( 'hpb-tro-ly', 'hpbTroLy', array( 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'hpb_tl' ), 'co' => AI::san_sang(), 'yc' => YeuCau::xem(), 'ho_so' => self::link( 'cai-dat' ) ) );
 	}
 
 	private static function link( $tab ) {
@@ -92,34 +92,29 @@ class Trang {
 			case 'doc_web':
 				$r = KeHoach::doc_web();
 				return is_wp_error( $r ) ? $r : array( 'chu' => 'Đã đọc web. Kiểm lại từng dòng rồi sửa cho đúng.', 'dien' => $r );
-			case 'bat_dau':
-				CaiDat::luu( array( 'da_thiet_lap' => 1 ) );
-				Nhip::bat( true );
-				return array( 'chu' => 'Trợ lý đã chạy.', 'toi' => self::link( 'hom-nay' ) . ( $id ? '&viet=' . $id : '' ) );
-			case 'ho_so':
-				$sach = CaiDat::lam_sach( $vao );
-				if ( empty( $sach['ho_so'] ) ) {
-					return new \WP_Error( 'x', 'Ghi vài dòng về việc bạn bán gì đã nhé.' );
+			case 'yc_nhan':
+				$r = YeuCau::nhan( isset( $vao['chu'] ) ? $vao['chu'] : '', isset( $vao['che_do'] ) ? sanitize_key( $vao['che_do'] ) : '' );
+				return is_wp_error( $r ) ? $r : array( 'yc' => YeuCau::xem() );
+			case 'yc_chay':
+				YeuCau::chay();
+				return array( 'yc' => YeuCau::xem() );
+			case 'yc_xem':
+				return array( 'yc' => YeuCau::xem() );
+			case 'yc_dung':
+				YeuCau::dung();
+				return array( 'yc' => YeuCau::xem() );
+			case 'go_bai':
+				$v = Viec::doc( $id );
+				if ( ! $v || 'xong' !== $v['tt'] || 'viet' !== $v['loai'] || 'publish' !== get_post_status( $v['bai'] ) ) {
+					return new \WP_Error( 'x', 'Bài này không còn trên web.' );
 				}
-				CaiDat::luu( $sach );
-				if ( count( Viec::ds( 'cho', 3, 'viet' ) ) < 3 ) {
-					$r = Nhip::trong_khoa(
-						static function () {
-							return KeHoach::tim_chu_de( 5 );
-						}
-					);
-					if ( is_wp_error( $r ) ) {
-						return $r;
-					}
-				}
-				return array( 'chu' => 'Đã có chủ đề cho bạn chọn.', 'toi' => self::link( 'hom-nay' ) );
-			case 'viet_moi':
-				$chu = isset( $vao['chu'] ) ? trim( sanitize_text_field( $vao['chu'] ) ) : '';
-				if ( mb_strlen( $chu ) < 4 ) {
-					return new \WP_Error( 'x', 'Gõ chủ đề bạn muốn viết, ví dụ: cách chọn kem chống nắng.' );
-				}
-				$r = Viec::them( array( 'tieu_de' => mb_strtoupper( mb_substr( $chu, 0, 1 ) ) . mb_substr( $chu, 1, 140 ), 'tu_khoa' => mb_substr( $chu, 0, 60 ), 'ly_do' => 'Bạn yêu cầu', 'uu_tien' => 0 ) );
-				return is_wp_error( $r ) ? $r : array( 'chu' => 'Bắt đầu viết.', 'id' => $r );
+				wp_update_post( array( 'ID' => $v['bai'], 'post_status' => 'draft' ) );
+				Viec::dat( $id, array( 'tt' => 'cho_duyet' ) );
+				NhatKy::ghi( 'Gỡ "' . get_the_title( $v['bai'] ) . '" về bản nháp.', 'bo', $v['bai'] );
+				return array( 'chu' => 'Đã gỡ khỏi web, bài nằm ở mục Chờ bạn duyệt.', 'nap' => 1 );
+			case 'khoa_san':
+				$k = self::khoa_san();
+				return $k ? $this->khoa_ai( array( 'khoa' => $k ) ) : new \WP_Error( 'x', 'Không tìm thấy khoá có sẵn.' );
 			case 'luu_sua':
 			case 'dat_anh':
 			case 'dung_so':
@@ -198,6 +193,12 @@ class Trang {
 		return new \WP_Error( 'x', 'Không có lệnh này.' );
 	}
 
+	/** Khoá Gemini hoặc OpenAI chủ web đã nhập cho plugin Trợ lý AI của HPB trên cùng web này. */
+	private static function khoa_san() {
+		$s = get_option( 'hpb_ai_settings', array() );
+		return is_array( $s ) && ! empty( $s['api_key'] ) && isset( $s['provider'] ) && in_array( $s['provider'], array( 'gemini', 'openai' ), true ) ? (string) $s['api_key'] : '';
+	}
+
 	private function khoa_ai( array $vao ) {
 		$khoa = isset( $vao['khoa'] ) ? trim( sanitize_text_field( $vao['khoa'] ) ) : '';
 		// Nhận ra bên cấp khoá theo phần đầu, người dùng không phải chọn.
@@ -212,7 +213,11 @@ class Trang {
 		}
 		update_option( 'chatgpt' === $ten ? 'aicw_chatgpt_api_secret_key' : 'aicw_gemini_api_key', $khoa );
 		update_option( 'aicw_provider', $ten );
-		return array( 'chu' => 'Khoá dùng được, đã lưu.', 'nap' => 1 );
+		if ( 'gemini' === $ten ) {
+			$tot = \AIContentWriter\Services\Gemini::chon_model( array_keys( $thu ) );
+			update_option( 'aicw_gemini_ai_model', $tot ? $tot[0] : 'models/gemini-flash-latest' );
+		}
+		return array( 'chu' => 'Đã nối AI.' );
 	}
 
 	/** Sửa bài nháp ngay trong khung xem bài. */
@@ -262,11 +267,7 @@ class Trang {
 		$ham = array( 'hom-nay' => 'hom_nay', 'ket-qua' => 'ket_qua', 'ket-noi' => 'ket_noi', 'cai-dat' => 'cai_dat' );
 		$tab = isset( $ham[ $tab ] ) ? $tab : 'hom-nay';
 		echo '<div class="wrap tl">';
-		if ( ! self::da_xong() && 'ket-noi' !== $tab ) {
-			$this->thiet_lap();
-		} else {
-			$this->{$ham[ $tab ]}();
-		}
+		$this->{$ham[ $tab ]}();
 		echo '</div>';
 	}
 
@@ -285,55 +286,6 @@ class Trang {
 		<div class="tl-dong"><label for="tl-loi_moi">Muốn khách liên hệ bằng cách nào?</label>
 			<textarea id="tl-loi_moi" name="loi_moi" rows="2" placeholder="Ví dụ: nhắn Zalo 0901 234 567 để được tư vấn"><?php echo esc_textarea( $c['loi_moi'] ); ?></textarea></div>
 		<?php
-	}
-
-	private function thiet_lap() {
-		$co   = AI::san_sang();
-		$xong = $co ? ( CaiDat::lay( 'ho_so' ) ? 3 : 2 ) : 1;
-		$buoc = isset( $_GET['buoc'] ) ? max( 1, min( $xong, absint( $_GET['buoc'] ) ) ) : $xong; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		echo '<div class="tl-tl"><ol class="tl-tien">';
-		foreach ( array( 'Nối AI', 'Giới thiệu', 'Bài đầu tiên' ) as $i => $t ) {
-			$n   = $i + 1;
-			$chu = '<i>' . ( $n < $buoc ? self::icon( 'yes' ) : $n ) . '</i>' . esc_html( $t );
-			echo '<li class="' . ( $n < $buoc ? 'xong' : ( $n === $buoc ? 'nay' : '' ) ) . '">' . ( $n < $buoc ? '<a href="' . esc_url( self::link( 'hom-nay' ) . '&buoc=' . $n ) . '">' . $chu . '</a>' : $chu ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- đã escape ở trên.
-		}
-		echo '</ol>';
-		if ( 1 === $buoc ) :
-			?>
-			<h1>Nối AI để bắt đầu viết</h1>
-			<p class="tl-phu">Làm 1 lần, khoảng 1 phút. Chỉ cần tài khoản Google.</p>
-			<ol class="tl-cach3">
-				<li><i>1</i><div><b>Mở trang lấy khoá</b><p>Đăng nhập bằng Gmail của bạn.</p><a class="tl-nut chinh" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Mở trang của Google <?php echo self::icon( 'external' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div></li>
-				<li><i>2</i><div><b>Tạo khoá rồi chép</b><p>Bấm nút <kbd>Create API key</kbd>, sau đó bấm biểu tượng chép <?php echo self::icon( 'admin-page' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> cạnh khoá.</p></div></li>
-				<li><i>3</i><div><label for="tl-khoa"><b>Dán khoá vào đây</b></label><p>Dán xong, plugin tự kiểm và chuyển bước.</p><input type="password" id="tl-khoa" placeholder="Bấm vào đây rồi dán" autocomplete="off" spellcheck="false"></div></li>
-			</ol>
-			<?php if ( $co ) : ?><p class="tl-bao tot">Đang có khoá dùng được. <a href="<?php echo esc_url( self::link( 'hom-nay' ) . '&buoc=2' ); ?>">Giữ khoá này, đi tiếp</a></p><?php endif; ?>
-			<p class="tl-phu nho">Khoá của ChatGPT (OpenAI) cũng dán được vào ô trên. Google có mức dùng miễn phí, vượt mức thì tính tiền theo tài khoản của bạn.<br>Đang dùng Claude Code? <a href="<?php echo esc_url( self::link( 'ket-noi' ) ); ?>">Nối Claude, không cần khoá</a></p>
-			<?php
-		elseif ( 2 === $buoc ) :
-			?>
-			<h1>Cho AI biết bạn bán gì</h1>
-			<div class="tl-doc" id="tl-doc" hidden><span class="tl-xoay"></span><div><b>AI đang đọc web của bạn</b><p>Khoảng 20 giây. Đọc xong sẽ tự điền vào bên dưới.</p></div></div>
-			<p class="tl-phu">Bạn chỉ cần xem lại và sửa chỗ chưa đúng.</p>
-			<form class="tl-the" data-viec="ho_so" <?php echo CaiDat::lay( 'ho_so' ) ? '' : 'data-tu-doc="1"'; ?>>
-				<?php $this->o_ho_so(); ?>
-				<div class="tl-nuts"><button class="tl-nut chinh to">Đúng rồi, đi tiếp</button><button type="button" class="tl-nut to" data-viec="doc_web">Đọc lại web</button></div>
-			</form>
-			<?php
-		else :
-			$ds = Viec::ds( 'cho', 5, 'viet' );
-			?>
-			<h1>Chọn bài đầu tiên</h1>
-			<p class="tl-phu">AI gợi ý theo điều khách hay tìm trước khi mua. Bấm 1 bài để viết thử, xong bạn đọc rồi mới đăng.</p>
-			<div class="tl-chon-bai">
-			<?php foreach ( $ds as $v ) : ?>
-				<button data-viec="bat_dau" data-id="<?php echo (int) $v['id']; ?>"><span><b><?php echo esc_html( $v['tieu_de'] ); ?></b><?php echo esc_html( $v['ly_do'] ); ?></span><em>Viết bài này</em></button>
-			<?php endforeach; ?>
-			</div>
-			<p class="tl-phu nho">Sau bài này, AI tự viết 3 bài mỗi tuần và luôn chờ bạn duyệt. Đổi hoặc tắt lúc nào cũng được. <button class="tl-chu" data-viec="bat_dau">Vào trang chính, chưa viết vội</button></p>
-			<?php
-		endif;
-		echo '</div>';
 	}
 
 	private static function so_dung( $v ) {
@@ -399,29 +351,54 @@ class Trang {
 		$duyet  = Viec::ds( 'cho_duyet', 20 );
 		$cho    = Viec::ds( 'cho', 5, 'viet' );
 		$loi    = Viec::ds( 'loi', 3 );
-		$dang   = Nhip::dang_ban() ? Viec::ds( 'dang_lam', 1, 'viet' ) : array();
+		$yc     = YeuCau::doc();
+		$dang   = Nhip::dang_ban() && ( ! $yc || ! in_array( $yc['tt'], array( 'dang', 'hen' ), true ) ) ? Viec::ds( 'dang_lam', 1, 'viet' ) : array();
+		$moi    = ! self::da_xong();
+		$san    = $co ? '' : self::khoa_san();
+		$luon   = 'tu_dong' === YeuCau::che_do();
 		$da     = array_reverse( Viec::ds( 'xong', 200, 'viet' ) );
 		$bat    = CaiDat::lay( 'bat' );
 		$so     = SoLieu::tong( 7 );
 		$tu     = 'tu_dong' === CaiDat::lay( 'che_do' );
 		$tre    = $bat ? wp_next_scheduled( Nhip::HOOK ) : 0;
 		?>
-		<section class="tl-viet" id="tl-viet" data-dang="<?php echo $dang ? (int) $dang[0]['id'] : 0; ?>">
+		<section class="tl-viet<?php echo $moi ? ' moi' : ''; ?>" id="tl-viet" data-dang="<?php echo $dang ? (int) $dang[0]['id'] : 0; ?>">
 			<div class="tl-hoi">
-				<h1>Hôm nay viết về gì?</h1>
-				<?php if ( $co ) : ?>
-					<form class="tl-o-viet" id="tl-o-viet"><input type="text" name="chu" maxlength="140" placeholder="Ví dụ: cách chọn kem chống nắng cho da dầu" aria-label="Chủ đề" autocomplete="off"><button class="tl-nut chinh to">Viết bài</button></form>
-					<?php if ( $cho ) : ?>
-						<div class="tl-goi-y"><span>Hoặc bấm 1 gợi ý:</span>
-						<?php foreach ( $cho as $v ) : ?><button data-viet="<?php echo (int) $v['id']; ?>" title="<?php echo esc_attr( $v['ly_do'] ); ?>"><?php echo esc_html( $v['tieu_de'] ); ?></button><?php endforeach; ?>
-						<button class="tl-chu" data-viec="tim_chu_de">Gợi ý khác</button></div>
-					<?php else : ?>
-						<div class="tl-goi-y"><button class="tl-chu" data-viec="tim_chu_de">Chưa biết viết gì? Để AI gợi ý</button></div>
-					<?php endif; ?>
+				<h1>Bạn muốn web có bài gì?</h1>
+				<p class="tl-phu">Gõ 1 câu, dán 1 link hoặc dán ghi chú. Phần còn lại máy lo: viết, kiểm, tìm ảnh, làm SEO, đăng.</p>
+				<form class="tl-yc" id="tl-yc">
+					<textarea name="chu" rows="3" maxlength="8000" placeholder="Ví dụ: tôi muốn nhiều khách biết đến dịch vụ của mình hơn" aria-label="Bạn muốn gì"></textarea>
+					<div class="tl-yc-duoi">
+						<fieldset><legend>Viết xong thì</legend><label><input type="radio" name="che_do" value="tu_dong" <?php checked( $luon ); ?>><span>Đăng luôn</span></label><label><input type="radio" name="che_do" value="duyet" <?php checked( ! $luon ); ?>><span>Để tôi xem trước</span></label></fieldset>
+						<button class="tl-nut chinh to">Làm giúp tôi</button>
+					</div>
+				</form>
+				<div class="tl-goi-y"><span><?php echo $cho ? 'Bấm 1 bài để viết ngay:' : 'Bấm để điền thử:'; ?></span>
+				<?php if ( $cho ) : ?>
+					<?php foreach ( $cho as $v ) : ?><button data-viet="<?php echo (int) $v['id']; ?>" title="<?php echo esc_attr( $v['ly_do'] ); ?>"><?php echo esc_html( $v['tieu_de'] ); ?></button><?php endforeach; ?>
 				<?php else : ?>
-					<p class="tl-phu">Web đang nối với Claude. Mở Claude và nhắn: "Viết 1 bài cho web của tôi". Muốn viết ngay tại đây thì <a href="<?php echo esc_url( admin_url( 'admin.php?page=aicw-settings' ) ); ?>">thêm khoá AI</a>.</p>
+					<?php foreach ( array( 'Viết 3 bài giúp khách tin tưởng và mua hàng', 'Mỗi tuần 2 bài trả lời câu khách hay hỏi', 'Chưa biết viết gì, chọn giúp tôi 1 bài' ) as $g ) : ?><button data-dien><?php echo esc_html( $g ); ?></button><?php endforeach; ?>
 				<?php endif; ?>
+				</div>
 			</div>
+			<?php if ( ! $co ) : ?>
+			<div class="tl-mo-khoa" id="tl-mo-khoa" hidden>
+				<h1>Nối AI 1 lần, sau này không phải làm lại</h1>
+				<p class="tl-phu">Yêu cầu của bạn đã được giữ. Nối xong máy tự làm tiếp.</p>
+				<?php if ( $san ) : ?>
+				<p class="tl-bao tot">Web đã có khoá AI trong plugin Trợ lý AI. Phí gọi AI tính chung vào khoá đó.</p>
+				<div class="tl-nuts"><button class="tl-nut chinh to" id="tl-khoa-san">Dùng khoá có sẵn</button></div>
+				<p class="tl-phu nho">Hoặc dùng khoá khác:</p>
+				<?php endif; ?>
+				<ol class="tl-cach3">
+					<li><i>1</i><div><b>Lấy khoá ở trang của Google</b><p>Đăng nhập Gmail, bấm <kbd>Create API key</kbd> rồi bấm biểu tượng chép.</p><a class="tl-nut <?php echo $san ? '' : 'chinh'; ?>" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Mở trang của Google <?php echo self::icon( 'external' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></div></li>
+					<li><i>2</i><div><label for="tl-khoa"><b>Quay lại đây và dán</b></label><p>Dán xong máy tự kiểm và làm luôn yêu cầu của bạn.</p><div class="tl-hang"><input type="password" id="tl-khoa" placeholder="Dán khoá vào đây" autocomplete="off" spellcheck="false"><button type="button" class="tl-nut" id="tl-dan" hidden>Dán giúp tôi</button></div></div></li>
+				</ol>
+				<p class="tl-phu nho">Google có mức dùng miễn phí, vượt mức thì tính tiền theo tài khoản của bạn. Khoá OpenAI (ChatGPT) cũng dán được. Đang dùng Claude Code? <a href="<?php echo esc_url( self::link( 'ket-noi' ) ); ?>">Nối Claude, không cần khoá</a></p>
+				<button class="tl-chu" id="tl-ve-o">Quay lại sửa yêu cầu</button>
+			</div>
+			<?php endif; ?>
+			<div class="tl-lam" id="tl-lam" hidden aria-live="polite"></div>
 			<div class="tl-chay" hidden aria-live="polite"><h2 id="tl-ten-bai">AI đang viết bài</h2>
 				<ol><li>Viết bài</li><li>Kiểm tra</li><li>Sửa chỗ chưa đạt</li><li>Thêm ảnh và SEO</li></ol>
 				<p><span id="tl-giay">0 giây</span>. Thường mất 1 đến 2 phút. Bạn có thể đóng trang, bài vẫn được viết tiếp.</p></div>
@@ -429,6 +406,11 @@ class Trang {
 		<?php if ( $tre && $tre < time() - 3 * HOUR_IN_SECONDS ) : ?>
 			<p class="tl-bao canh">Lịch tự viết đang trễ hơn 3 giờ vì web ít người vào. Nhờ bên quản lý hosting đặt cron gọi <code><?php echo esc_html( site_url( 'wp-cron.php' ) ); ?></code> mỗi 15 phút.</p>
 		<?php endif; ?>
+		<?php
+		if ( $moi ) {
+			return;
+		}
+		?>
 		<div class="tl-2cot"><div>
 		<?php if ( $duyet ) : ?>
 		<section><h2 class="tl-tieu">Chờ bạn duyệt <em><?php echo count( $duyet ); ?></em></h2><div class="tl-luoi-bai">
@@ -454,7 +436,7 @@ class Trang {
 			<p class="tl-bao canh tl-loi-viet"><span>Chưa viết được "<?php echo esc_html( $v['tieu_de'] ); ?>": <?php echo esc_html( $v['loi'] ); ?></span><span class="tl-nuts"><button class="tl-nut" data-viet="<?php echo (int) $v['id']; ?>">Thử lại</button><button class="tl-nut nhat" data-viec="bo" data-id="<?php echo (int) $v['id']; ?>">Bỏ</button></span></p>
 		<?php endforeach; ?>
 		<section class="tl-the"><h2>Đã đăng</h2>
-			<?php if ( ! $da ) : ?><p class="tl-rong"><?php echo $duyet ? 'Bài bạn duyệt sẽ nằm ở đây, kèm số người đọc và số khách liên hệ.' : 'Chưa có bài nào. Gõ 1 chủ đề ở trên để viết bài đầu tiên.'; ?></p><?php endif; ?>
+			<?php if ( ! $da ) : ?><p class="tl-rong"><?php echo $duyet ? 'Bài bạn duyệt sẽ nằm ở đây, kèm số người đọc và số khách liên hệ.' : 'Chưa có bài nào. Gõ điều bạn muốn ở ô trên để có bài đầu tiên.'; ?></p><?php endif; ?>
 			<ul class="tl-ds">
 			<?php
 			foreach ( array_slice( $da, 0, 8 ) as $v ) :
@@ -471,7 +453,7 @@ class Trang {
 			<section class="tl-the tl-tu"><div class="tl-gat"><h2>Tự động viết</h2><button role="switch" aria-checked="<?php echo $bat ? 'true' : 'false'; ?>" aria-label="Tự động viết" data-viec="<?php echo $bat ? 'dung' : 'bat'; ?>"><i></i></button></div>
 				<p><?php echo esc_html( ! $bat ? 'Đang tắt. Bật lên để AI tự viết bài đều mỗi tuần.' : CaiDat::lay( 'bai_tuan' ) . ' bài mỗi tuần, ' . ( $tu ? 'đạt điểm thì tự đăng.' : 'viết xong chờ bạn duyệt.' ) . ( $co ? ' Bài tới: ' . wp_date( 'H:i d/m', Nhip::lan_toi() ) . '.' : '' ) ); ?></p><a href="<?php echo esc_url( self::link( 'cai-dat' ) ); ?>">Đổi lịch</a></section>
 			<section class="tl-the tl-7"><h2>7 ngày qua</h2><div><span><b><?php echo (int) $so['lien_he']; ?></b>khách liên hệ</span><span><b><?php echo (int) $so['xem']; ?></b>lượt đọc</span></div><a href="<?php echo esc_url( self::link( 'ket-qua' ) ); ?>">Xem bài nào ra khách</a></section>
-			<?php if ( ! CaiDat::lay( 'tg_chat' ) ) : ?><section class="tl-the"><h2>Duyệt bài trên điện thoại</h2><p>Nối Telegram để nhận bài và bấm Đăng ngay trong tin nhắn.</p><a class="tl-nut" href="<?php echo esc_url( self::link( 'ket-noi' ) . '#telegram' ); ?>">Nối Telegram</a></section><?php endif; ?>
+			<?php if ( ! CaiDat::lay( 'tg_chat' ) ) : ?><section class="tl-the"><h2>Duyệt bài trên điện thoại</h2><p>Nối Telegram để nhắn yêu cầu, nhận bài và bấm Đăng ngay trong tin nhắn.</p><a class="tl-nut" href="<?php echo esc_url( self::link( 'ket-noi' ) . '#telegram' ); ?>">Nối Telegram</a></section><?php endif; ?>
 			<details class="tl-the tl-gap"><summary>Nhật ký và hoàn tác</summary><ul class="tl-nk">
 			<?php foreach ( NhatKy::moi_nhat( 25 ) as $n ) : ?>
 				<li class="<?php echo esc_attr( $n['loai'] ); ?>"><time><?php echo esc_html( wp_date( 'H:i d/m', $n['luc'] ) ); ?></time><p><?php echo esc_html( $n['chu'] ); ?></p>
@@ -545,7 +527,7 @@ class Trang {
 		$c   = CaiDat::tat_ca();
 		$url = rest_url( 'hpb-tl/v1/mcp' );
 		if ( ! self::da_xong() ) {
-			echo '<p><a href="' . esc_url( self::link( 'hom-nay' ) ) . '">Quay lại thiết lập</a></p>';
+			echo '<p><a href="' . esc_url( self::link( 'hom-nay' ) ) . '">Quay lại ô viết bài</a></p>';
 		}
 		?>
 		<h1 class="tl-h1">Kết nối</h1><p class="tl-phu">Không bắt buộc. Nối thêm khi bạn cần.</p>
